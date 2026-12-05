@@ -23,7 +23,7 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
     telephone: settings.phone,
     email: settings.email,
     image: absoluteUrl("/og-image.jpg"),
-    logo: absoluteUrl("/og-image.jpg"),
+    logo: absoluteUrl("/logo-512.png"),
     priceRange: "₹₹",
     currenciesAccepted: "INR",
     hasMap:

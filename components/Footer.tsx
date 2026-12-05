@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, Award, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { MapPin, Phone, Mail, Clock, Award } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 
 const TREATMENT_LINKS = [
@@ -33,9 +34,7 @@ export default async function Footer() {
       <div className="container-page grid gap-10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
           <p className="flex items-center gap-2 text-lg font-extrabold text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand)]">
-              <ShieldCheck className="h-5 w-5" aria-hidden />
-            </span>
+            <Image src="/logo-mark.svg" alt="" width={40} height={40} className="h-10 w-10" />
             {s.clinicName}
           </p>
           <p className="mt-3 leading-relaxed">

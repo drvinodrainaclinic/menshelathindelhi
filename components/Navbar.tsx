@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import TreatmentMegaMenu from "@/components/TreatmentMegaMenu";
 import ResourcesMegaMenu from "@/components/ResourcesMegaMenu";
 import ServicesMegaMenu from "@/components/ServicesMegaMenu";
 import { useEffect, useRef, useState } from "react";
-import { Phone, ShieldCheck, Search, X, ChevronDown, MessageCircle } from "lucide-react";
+import { Phone, Search, X, ChevronDown, MessageCircle } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
@@ -93,9 +94,7 @@ export default function Navbar() {
       <div className="container-page">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group" aria-label="Dr. Vinod Raina Clinic — home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand)] text-white shadow-sm">
-              <ShieldCheck className="h-5 w-5" aria-hidden />
-            </span>
+            <Image src="/logo-mark.svg" alt="" width={40} height={40} priority className="h-10 w-10 shrink-0" />
             <span className="leading-tight">
               <span className="block font-extrabold text-[15px] sm:text-base text-[var(--ink)] group-hover:text-[var(--brand)] transition-colors">Dr. Vinod Raina Clinic</span>
               <span className="hidden sm:block text-[11px] font-medium text-foreground/60">HIV &amp; Sexual Health · Saket, Delhi</span>
@@ -203,9 +202,7 @@ export default function Navbar() {
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-black/10 px-4">
           <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
-              <ShieldCheck className="h-5 w-5" aria-hidden />
-            </span>
+            <Image src="/logo-mark.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
             <span className="font-extrabold text-[var(--ink)]">Dr. Vinod Raina Clinic</span>
           </Link>
           <button
