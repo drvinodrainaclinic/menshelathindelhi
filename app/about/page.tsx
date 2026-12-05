@@ -188,7 +188,7 @@ export default function AboutPage() {
           '@context': 'https://schema.org',
           '@type': 'MedicalClinic',
           name: 'Dr. Vinod Raina Clinic',
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.menshealthindelhi.com'}/about`,
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://menshealthindelhi.co.in'}/about`,
           medicalSpecialty: ['InfectiousDisease', 'PrimaryCare'],
           founder: {
             '@type': 'Person',

@@ -1,7 +1,7 @@
 import type { SiteSettings } from "@/lib/settings";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.menshealthindelhi.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://menshealthindelhi.co.in"
 ).replace(/\/+$/, "");
 
 export const CLINIC_NAME = "Dr. Vinod Raina Clinic";
