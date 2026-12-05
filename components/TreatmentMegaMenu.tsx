@@ -43,17 +43,18 @@ const stiStd = [
 
 export default function TreatmentMegaMenu() {
   return (
-    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[min(74rem,96vw)]">
-      <div className="p-6 rounded-2xl glass shadow-lg space-y-4">
+    <div className="fixed inset-x-0 top-16 z-50">
+      <div className="container-page">
+      <div className="max-h-[calc(100vh-5rem)] overflow-y-auto rounded-b-2xl border border-t-0 border-black/10 bg-white p-6 shadow-2xl shadow-black/15 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-foreground/70">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
             Confidential Care Directory
           </p>
           <div className="flex items-center gap-3 text-xs font-medium">
-            <Link href="/sexual-treatment-in-delhi" className="hover:text-[var(--brand)]">
+            <Link href="/sexual-treatment-in-delhi" className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand)]">
               Delhi Treatment Hub
             </Link>
-            <Link href="/treatments" className="btn btn-primary !py-1.5 !px-3 text-xs">
+            <Link href="/treatments" className="btn btn-primary py-2 px-4 text-sm">
               Browse All 38+ Treatments →
             </Link>
           </div>
@@ -61,11 +62,11 @@ export default function TreatmentMegaMenu() {
 
         <div className="grid gap-6 sm:grid-cols-3">
           <div>
-            <p className="font-semibold mb-2 text-sm">Sexual Wellness</p>
-            <ul className="grid gap-1 text-xs sm:text-sm">
+            <p className="mb-2 border-b-2 border-[var(--brand-500)] pb-1.5 text-sm font-extrabold text-[var(--ink)]">Sexual Wellness</p>
+            <ul className="grid gap-0.5 text-sm">
               {sexualWellness.map((i) => (
                 <li key={i.href}>
-                  <Link href={i.href} className="block rounded-md px-2.5 py-1.5 hover:bg-white/60 dark:hover:bg-black/40">
+                  <Link href={i.href} className="block rounded-lg px-2.5 py-1.5 text-[var(--ink)]/85 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
                     {i.label}
                   </Link>
                 </li>
@@ -73,28 +74,28 @@ export default function TreatmentMegaMenu() {
             </ul>
           </div>
           <div>
-            <p className="font-semibold mb-2 text-sm">Mental Health</p>
-            <ul className="grid gap-1 text-xs sm:text-sm">
+            <p className="mb-2 border-b-2 border-[var(--brand-500)] pb-1.5 text-sm font-extrabold text-[var(--ink)]">Mental Health</p>
+            <ul className="grid gap-0.5 text-sm">
               {mentalHealth.map((i) => (
                 <li key={i.href}>
-                  <Link href={i.href} className="block rounded-md px-2.5 py-1.5 hover:bg-white/60 dark:hover:bg-black/40">
+                  <Link href={i.href} className="block rounded-lg px-2.5 py-1.5 text-[var(--ink)]/85 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
                     {i.label}
                   </Link>
                 </li>
               ))}
               <li>
                 <Link href="/treatments" className="block rounded-md px-2.5 py-1.5 text-[var(--brand)] font-medium">
-                  + View all 18 Mental Health pages →
+                  View all Mental Health treatments →
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <p className="font-semibold mb-2 text-sm">STI &amp; STD Care</p>
-            <ul className="grid gap-1 text-xs sm:text-sm">
+            <p className="mb-2 border-b-2 border-[var(--brand-500)] pb-1.5 text-sm font-extrabold text-[var(--ink)]">STI &amp; STD Care</p>
+            <ul className="grid gap-0.5 text-sm">
               {stiStd.map((i) => (
                 <li key={i.href}>
-                  <Link href={i.href} className="block rounded-md px-2.5 py-1.5 hover:bg-white/60 dark:hover:bg-black/40">
+                  <Link href={i.href} className="block rounded-lg px-2.5 py-1.5 text-[var(--ink)]/85 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
                     {i.label}
                   </Link>
                 </li>
@@ -102,6 +103,7 @@ export default function TreatmentMegaMenu() {
             </ul>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

@@ -52,14 +52,17 @@ export default function BookAppointmentModal() {
       if (!anchor) return;
       if (window.location.pathname.startsWith("/admin")) return;
       if (window.location.pathname === "/appointments") return;
+      // Capture phase + stopPropagation: open the popup instead of letting
+      // next/link also navigate to /appointments behind it.
       e.preventDefault();
+      e.stopPropagation();
       onOpen();
     };
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
 
     return () => {
       window.removeEventListener("open-appointment-modal", onOpen);
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
     };
   }, []);
 
@@ -117,14 +120,14 @@ export default function BookAppointmentModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto"
+      className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-[#0b2239]/70 backdrop-blur-sm p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-modal-title"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-black/10 dark:border-white/10 bg-background p-6 shadow-2xl my-8"
+        className="w-full max-w-lg rounded-2xl border border-black/10 bg-white p-6 shadow-2xl my-4 sm:my-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 mb-4">

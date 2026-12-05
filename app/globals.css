@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Map CSS variables to Tailwind colours so bg-background, text-foreground/70 etc. actually work */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-ink: var(--ink);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0b2239; /* deep ink — softer than pure black, high contrast */

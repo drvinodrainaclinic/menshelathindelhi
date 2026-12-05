@@ -26,7 +26,7 @@ export default function Navbar() {
   const [openResources, setOpenResources] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 glass">
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur-md">
       <div className="container-page">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group" aria-label="Dr. Vinod Raina Clinic — home">
@@ -45,7 +45,7 @@ export default function Navbar() {
               const isResources = item.href === "/resources";
               const isServices = item.href === "/services";
               return (
-                <div key={item.href} className="relative group">
+                <div key={item.href} className="relative group flex h-16 items-center">
                   <Link
                     href={item.href}
                     className={
@@ -93,7 +93,7 @@ export default function Navbar() {
             </TrackedLink>
             <Link
               href="/appointments"
-              className="ml-2 btn btn-primary text-sm"
+              className="ml-2 hidden sm:inline-flex btn btn-primary text-sm"
             >
               Book Now
             </Link>
