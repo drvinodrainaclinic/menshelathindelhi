@@ -10,7 +10,7 @@ import { useRef, useState } from "react";
 const navItems = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
-  { href: "/sexual-treatment-in-delhi", label: "Treatment" },
+  { href: "/treatments", label: "Treatments" },
   { href: "/resources", label: "Resources" },
 ];
 
@@ -31,8 +31,8 @@ export default function Navbar() {
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm">
             {navItems.map((item) => {
-              const active = pathname === item.href;
-              const isTreatment = item.href === "/sexual-treatment-in-delhi";
+              const active = pathname === item.href || (item.href === "/treatments" && pathname.startsWith("/treatments"));
+              const isTreatment = item.href === "/treatments";
               const isResources = item.href === "/resources";
               const isServices = item.href === "/services";
               return (
@@ -182,6 +182,8 @@ export default function Navbar() {
               </button>
               {openTreatment && (
                 <ul id="mobile-sub-treatment" className="pl-3 mb-2 grid">
+                  <li><Link href="/treatments" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 font-medium text-[var(--brand)] hover:bg-black/5">All Treatments (38+)</Link></li>
+                  <li><Link href="/sexual-treatment-in-delhi" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">Delhi Treatment Hub</Link></li>
                   <li><Link href="/treatments/hiv-treatment" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">HIV Treatment</Link></li>
                   <li><Link href="/treatments/prep-pep" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">PrEP & PEP</Link></li>
                   <li><Link href="/treatments/sti-testing" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">STI Testing</Link></li>

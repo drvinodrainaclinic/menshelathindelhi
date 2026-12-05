@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { sql, ensureAppointmentsTable } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -40,6 +41,8 @@ export async function POST(request: NextRequest) {
       INSERT INTO appointments (name, email, phone, date, time, service, message)
       VALUES (${name}, ${email}, ${phone}, ${date || null}, ${time}, ${service}, ${message || null})
     `;
+    revalidatePath("/admin/appointments");
+    revalidatePath("/admin");
   } catch (e) {
     console.error("appointments POST error", e);
     return NextResponse.json({ message: "Could not submit your appointment." }, { status: 500 });

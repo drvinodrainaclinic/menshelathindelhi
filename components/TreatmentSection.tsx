@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import FeatureCard from "@/components/FeatureCard";
 
 export default function TreatmentSection() {
@@ -15,6 +16,14 @@ export default function TreatmentSection() {
           <div className="grid gap-3 sm:grid-cols-2 mt-4">
             <FeatureCard title="ART Management" description="Personalized regimens, side‑effect support, regular monitoring." />
             <FeatureCard title="Continuity of Care" description="Adjustments over time and coordination with specialists as needed." />
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/treatments" className="btn btn-primary text-sm">
+              Browse All 38+ Treatments →
+            </Link>
+            <Link href="/appointments" className="btn btn-ghost text-sm">
+              Book Appointment
+            </Link>
           </div>
         </div>
         <div className="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 relative h-72 sm:h-[24rem] bg-white/60 dark:bg-black/40">

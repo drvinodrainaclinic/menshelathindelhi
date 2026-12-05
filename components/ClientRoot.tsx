@@ -5,6 +5,7 @@ import ChatbotWidget from "@/components/ChatbotWidget";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import TranslateWidget from "@/components/TranslateWidget";
 import FloatingContacts from "@/components/FloatingContacts";
+import BookAppointmentModal from "@/components/BookAppointmentModal";
 
 export default function ClientRoot() {
   return (
@@ -14,6 +15,7 @@ export default function ClientRoot() {
       <ServiceWorkerRegister />
       <TranslateWidget />
       <FloatingContacts />
+      <BookAppointmentModal />
     </>
   );
 }
