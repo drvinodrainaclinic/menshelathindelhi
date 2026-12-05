@@ -5,10 +5,49 @@ import { usePathname } from "next/navigation";
 import TreatmentMegaMenu from "@/components/TreatmentMegaMenu";
 import ResourcesMegaMenu from "@/components/ResourcesMegaMenu";
 import ServicesMegaMenu from "@/components/ServicesMegaMenu";
-import { useRef, useState } from "react";
-import { Phone, ShieldCheck, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Phone, ShieldCheck, Search, X, ChevronDown, MessageCircle } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
+
+type MobileLink = { href: string; label: string; strong?: boolean };
+const MOBILE_GROUPS: { id: string; label: string; links: MobileLink[] }[] = [
+  {
+    id: "treatment",
+    label: "Treatments",
+    links: [
+      { href: "/treatments", label: "All Treatments (38+)", strong: true },
+      { href: "/treatments/hiv-treatment", label: "HIV Treatment & ART" },
+      { href: "/treatments/prep-pep", label: "PEP (72 hrs) & PrEP" },
+      { href: "/treatments/sti-testing", label: "STI / STD Testing" },
+      { href: "/treatments/hiv-aids-testing", label: "HIV Testing" },
+      { href: "/treatments/erectile-dysfunction", label: "Erectile Dysfunction" },
+      { href: "/treatments/premature-ejaculation", label: "Premature Ejaculation" },
+      { href: "/treatments/low-libido", label: "Low Libido" },
+      { href: "/treatments/performance-anxiety", label: "Performance Anxiety" },
+      { href: "/sexual-treatment-in-delhi", label: "Delhi Treatment Hub" },
+    ],
+  },
+  {
+    id: "services",
+    label: "Services",
+    links: [
+      { href: "/services", label: "All Services", strong: true },
+      { href: "/services/vip-consultation", label: "VIP Consultation" },
+      { href: "/appointments/online", label: "Online Consultation" },
+      { href: "/appointments/offline", label: "Clinic Visit (Saket)" },
+    ],
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    links: [
+      { href: "/resources", label: "Health Blog", strong: true },
+      { href: "/vlog", label: "Video Guides" },
+      { href: "/faqs", label: "FAQs" },
+    ],
+  },
+];
 
 const navItems = [
   { href: "/about", label: "About Us" },
@@ -21,12 +60,36 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const [openServices, setOpenServices] = useState(false);
-  const [openTreatment, setOpenTreatment] = useState(false);
-  const [openResources, setOpenResources] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>("treatment");
+
+  // Close the drawer on navigation, lock page scroll while open, Esc to close.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
+  // Desktop dropdowns open on hover. After a link inside one is clicked we force-close it
+  // until the mouse leaves that nav item (otherwise hover/focus keeps it open after navigation).
+  const [closedMenu, setClosedMenu] = useState<string | null>(null);
+  const closeMenuAfterClick = (href: string) => (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) {
+      setClosedMenu(href);
+      (document.activeElement as HTMLElement | null)?.blur();
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-[60] border-b border-black/10 bg-white">
       <div className="container-page">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group" aria-label="Dr. Vinod Raina Clinic — home">
@@ -45,7 +108,12 @@ export default function Navbar() {
               const isResources = item.href === "/resources";
               const isServices = item.href === "/services";
               return (
-                <div key={item.href} className="relative group flex h-16 items-center">
+                <div
+                  key={item.href}
+                  className="relative group flex h-16 items-center"
+                  onMouseLeave={() => setClosedMenu((c) => (c === item.href ? null : c))}
+                  onClickCapture={closeMenuAfterClick(item.href)}
+                >
                   <Link
                     href={item.href}
                     className={
@@ -62,17 +130,17 @@ export default function Navbar() {
                     />
                   </Link>
                   {isTreatment && (
-                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100 transition-all duration-200">
+                    <div className={closedMenu === item.href ? "invisible opacity-0" : "invisible opacity-0 transition-all duration-150 delay-200 group-hover:visible group-hover:opacity-100 group-hover:delay-0 focus-within:visible focus-within:opacity-100"}>
                       <TreatmentMegaMenu />
                     </div>
                   )}
                   {isResources && (
-                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100 transition-all duration-200">
+                    <div className={closedMenu === item.href ? "invisible opacity-0" : "invisible opacity-0 transition-all duration-150 delay-200 group-hover:visible group-hover:opacity-100 group-hover:delay-0 focus-within:visible focus-within:opacity-100"}>
                       <ResourcesMegaMenu />
                     </div>
                   )}
                   {isServices && (
-                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100 transition-all duration-200">
+                    <div className={closedMenu === item.href ? "invisible opacity-0" : "invisible opacity-0 transition-all duration-150 delay-200 group-hover:visible group-hover:opacity-100 group-hover:delay-0 focus-within:visible focus-within:opacity-100"}>
                       <ServicesMegaMenu />
                     </div>
                   )}
@@ -116,124 +184,132 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50" aria-hidden="true" onClick={() => setMobileOpen(false)}></div>
-      )}
-      <nav
-        className={`fixed inset-0 z-50 bg-white shadow-lg md:hidden transition-transform duration-200 ${
+      {/* ---------- Mobile drawer ---------- */}
+      <div
+        className={`fixed inset-0 z-[90] bg-[#0b2239]/60 transition-opacity duration-200 md:hidden ${
+          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+      />
+      <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={`fixed inset-y-0 left-0 z-[95] flex w-[88vw] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-200 md:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
-        aria-label="Mobile"
       >
-        <button
-          ref={closeBtnRef}
-          type="button"
-          className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-md border border-black/10 hover:bg-black/5"
-          aria-label="Close menu"
-          aria-controls="mobile-menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(false)}
-        >
-          {/* Close icon */}
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-        <nav className="flex-1 overflow-auto" aria-label="Mobile">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-black/10 px-4">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+              <ShieldCheck className="h-5 w-5" aria-hidden />
+            </span>
+            <span className="font-extrabold text-[var(--ink)]">Dr. Vinod Raina Clinic</span>
+          </Link>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-black/10 hover:bg-black/5"
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+          >
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto overscroll-contain px-3 py-3" aria-label="Mobile">
           <ul className="grid gap-1">
-            {/* About direct link */}
+            <li>
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className={`block rounded-xl px-3 py-3 text-base font-semibold ${pathname === "/" ? "bg-[var(--brand-contrast)] text-[var(--brand)]" : "text-[var(--ink)] hover:bg-black/5"}`}
+              >
+                Home
+              </Link>
+            </li>
             <li>
               <Link
                 href="/about"
                 onClick={() => setMobileOpen(false)}
-                className={
-                  "block rounded-md px-3 py-3 text-base " +
-                  (pathname === "/about" ? "bg-black/5 text-[var(--brand)] font-semibold" : "hover:bg-black/5")
-                }
+                className={`block rounded-xl px-3 py-3 text-base font-semibold ${pathname === "/about" ? "bg-[var(--brand-contrast)] text-[var(--brand)]" : "text-[var(--ink)] hover:bg-black/5"}`}
               >
-                About Us
+                About Dr. Raina
               </Link>
             </li>
-
-            {/* Services collapsible */}
+            {MOBILE_GROUPS.map((g) => {
+              const isOpen = openGroup === g.id;
+              return (
+                <li key={g.id}>
+                  <button
+                    type="button"
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-base font-semibold ${isOpen ? "bg-[var(--brand-contrast)] text-[var(--brand)]" : "text-[var(--ink)] hover:bg-black/5"}`}
+                    aria-controls={`mobile-sub-${g.id}`}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenGroup(isOpen ? null : g.id)}
+                  >
+                    {g.label}
+                    <ChevronDown className={`h-5 w-5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />
+                  </button>
+                  {isOpen && (
+                    <ul id={`mobile-sub-${g.id}`} className="mb-2 ml-3 mt-1 grid gap-0.5 border-l-2 border-[var(--brand-500)]/40 pl-2">
+                      {g.links.map((l) => (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`block rounded-lg px-3 py-2.5 text-[15px] ${
+                              pathname === l.href
+                                ? "bg-[var(--brand-contrast)] font-semibold text-[var(--brand)]"
+                                : l.strong
+                                  ? "font-semibold text-[var(--brand)] hover:bg-black/5"
+                                  : "text-[var(--ink)]/85 hover:bg-black/5"
+                            }`}
+                          >
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
             <li>
-              <button
-                type="button"
-                className="w-full flex items-center justify-between rounded-md px-3 py-3 text-base hover:bg-black/5"
-                aria-controls="mobile-sub-services"
-                aria-expanded={openServices}
-                onClick={() => setOpenServices((v) => !v)}
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className={`block rounded-xl px-3 py-3 text-base font-semibold ${pathname === "/contact" ? "bg-[var(--brand-contrast)] text-[var(--brand)]" : "text-[var(--ink)] hover:bg-black/5"}`}
               >
-                <span className="font-medium">Services</span>
-                <svg className={`transition-transform ${openServices ? "rotate-180" : "rotate-0"}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              {openServices && (
-                <ul id="mobile-sub-services" className="pl-3 mb-2 grid">
-                  <li>
-                    <Link href="/services" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">All Services</Link>
-                  </li>
-                  <li>
-                    <Link href="/services/vip-consultation" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">VIP Consultation</Link>
-                  </li>
-                </ul>
-              )}
-            </li>
-
-            {/* Treatment collapsible */}
-            <li>
-              <button
-                type="button"
-                className="w-full flex items-center justify-between rounded-md px-3 py-3 text-base hover:bg-black/5"
-                aria-controls="mobile-sub-treatment"
-                aria-expanded={openTreatment}
-                onClick={() => setOpenTreatment((v) => !v)}
-              >
-                <span className="font-medium">Treatment</span>
-                <svg className={`transition-transform ${openTreatment ? "rotate-180" : "rotate-0"}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              {openTreatment && (
-                <ul id="mobile-sub-treatment" className="pl-3 mb-2 grid">
-                  <li><Link href="/treatments" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 font-medium text-[var(--brand)] hover:bg-black/5">All Treatments (38+)</Link></li>
-                  <li><Link href="/sexual-treatment-in-delhi" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">Delhi Treatment Hub</Link></li>
-                  <li><Link href="/treatments/hiv-treatment" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">HIV Treatment</Link></li>
-                  <li><Link href="/treatments/prep-pep" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">PrEP & PEP</Link></li>
-                  <li><Link href="/treatments/sti-testing" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">STI Testing</Link></li>
-                  <li><Link href="/treatments/erectile-dysfunction" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">Erectile Dysfunction</Link></li>
-                  <li><Link href="/treatments/premature-ejaculation" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">Premature Ejaculation</Link></li>
-                  <li><Link href="/treatments/low-libido" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">Low Libido</Link></li>
-                  <li><Link href="/treatments/performance-anxiety" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">Performance Anxiety</Link></li>
-                </ul>
-              )}
-            </li>
-
-            {/* Resources collapsible */}
-            <li>
-              <button
-                type="button"
-                className="w-full flex items-center justify-between rounded-md px-3 py-3 text-base hover:bg-black/5"
-                aria-controls="mobile-sub-resources"
-                aria-expanded={openResources}
-                onClick={() => setOpenResources((v) => !v)}
-              >
-                <span className="font-medium">Resources</span>
-                <svg className={`transition-transform ${openResources ? "rotate-180" : "rotate-0"}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              {openResources && (
-                <ul id="mobile-sub-resources" className="pl-3 mb-2 grid">
-                  <li><Link href="/resources" onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 hover:bg-black/5">All Resources</Link></li>
-                </ul>
-              )}
+                Contact &amp; Directions
+              </Link>
             </li>
           </ul>
-          <div className="mt-6 grid gap-2 px-1">
-            <TrackedLink track="call_mobile_menu" href={PHONE_TEL} className="btn btn-ghost btn-lg">
-              <Phone className="h-5 w-5 text-[var(--brand)]" aria-hidden /> Call {PHONE_DISPLAY}
-            </TrackedLink>
-            <Link href="/appointments" onClick={() => setMobileOpen(false)} className="btn btn-primary btn-lg">Book Confidential Appointment</Link>
-          </div>
         </nav>
-      </nav>
+
+        <div className="shrink-0 grid gap-2 border-t border-black/10 p-4" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              window.dispatchEvent(new Event("open-appointment-modal"));
+            }}
+            className="btn btn-primary btn-lg w-full"
+          >
+            Book Confidential Appointment
+          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <TrackedLink track="call_mobile_menu" href={PHONE_TEL} className="btn btn-ghost w-full">
+              <Phone className="h-4 w-4 text-[var(--brand)]" aria-hidden /> Call
+            </TrackedLink>
+            <TrackedLink track="whatsapp_mobile_menu" href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
+              <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
+            </TrackedLink>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }
