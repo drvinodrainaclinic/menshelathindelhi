@@ -66,14 +66,48 @@ export async function ensureProgrammaticPagesTable() {
   )`;
 }
 
+export async function ensureTreatmentsTable() {
+  if (!sql) return;
+  await sql`CREATE TABLE IF NOT EXISTS treatments (
+    id BIGSERIAL PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    meta_description TEXT NOT NULL,
+    hero_summary TEXT NOT NULL,
+    highlights TEXT[] NOT NULL DEFAULT '{}',
+    html TEXT NOT NULL,
+    faqs JSONB NOT NULL DEFAULT '[]',
+    published BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`;
+}
+
 export async function ensureAllTables() {
   await Promise.all([
     ensureAppointmentsTable(),
     ensureBlogTable(),
     ensureSettingsTable(),
     ensureProgrammaticPagesTable(),
+    ensureTreatmentsTable(),
   ]);
 }
+
+export type TreatmentRow = {
+  id: number;
+  slug: string;
+  title: string;
+  category: string;
+  meta_description: string;
+  hero_summary: string;
+  highlights: string[];
+  html: string;
+  faqs: { q: string; a: string }[];
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
 
 export type ProgrammaticPageRow = {
   id: number;

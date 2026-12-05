@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { getAllPosts } from "@/lib/actions";
 import { getProgrammaticPages } from "@/lib/growth-actions";
+import { getAllTreatments } from "@/lib/treatment-actions";
 import { SITE_URL } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -14,13 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/appointments", priority: 0.9, changeFrequency: "weekly" },
     { path: "/appointments/online", priority: 0.85, changeFrequency: "weekly" },
     { path: "/appointments/offline", priority: 0.85, changeFrequency: "weekly" },
-    { path: "/treatments/hiv-treatment", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/treatments/prep-pep", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/treatments/sti-testing", priority: 0.85, changeFrequency: "weekly" },
-    { path: "/treatments/erectile-dysfunction", priority: 0.85, changeFrequency: "weekly" },
-    { path: "/treatments/premature-ejaculation", priority: 0.85, changeFrequency: "weekly" },
-    { path: "/treatments/low-libido", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/treatments/performance-anxiety", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/treatments", priority: 0.9, changeFrequency: "weekly" },
     { path: "/services/vip-consultation", priority: 0.8, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/doctors", priority: 0.8, changeFrequency: "monthly" },
@@ -64,6 +59,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post.date ? new Date(post.date) : now,
       changeFrequency: "monthly",
       priority: 0.75,
+    });
+  }
+
+  // Include all dynamic treatments (/treatments/[slug])
+  const treatments = await getAllTreatments().catch(() => []);
+  for (const t of treatments) {
+    if (!t.slug) continue;
+    entries.push({
+      url: `${SITE_URL}/treatments/${t.slug}`,
+      lastModified: t.updated_at ? new Date(t.updated_at) : now,
+      changeFrequency: "weekly",
+      priority: 0.85,
     });
   }
 
