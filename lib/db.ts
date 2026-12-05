@@ -47,9 +47,49 @@ export async function ensureSettingsTable() {
   )`;
 }
 
-export async function ensureAllTables() {
-  await Promise.all([ensureAppointmentsTable(), ensureBlogTable(), ensureSettingsTable()]);
+export async function ensureProgrammaticPagesTable() {
+  if (!sql) return;
+  await sql`CREATE TABLE IF NOT EXISTS programmatic_pages (
+    id BIGSERIAL PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    meta_description TEXT NOT NULL,
+    service TEXT NOT NULL,
+    location TEXT NOT NULL,
+    keyword TEXT NOT NULL,
+    hero_copy TEXT NOT NULL,
+    html TEXT NOT NULL,
+    faqs JSONB NOT NULL DEFAULT '[]',
+    published BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`;
 }
+
+export async function ensureAllTables() {
+  await Promise.all([
+    ensureAppointmentsTable(),
+    ensureBlogTable(),
+    ensureSettingsTable(),
+    ensureProgrammaticPagesTable(),
+  ]);
+}
+
+export type ProgrammaticPageRow = {
+  id: number;
+  slug: string;
+  title: string;
+  meta_description: string;
+  service: string;
+  location: string;
+  keyword: string;
+  hero_copy: string;
+  html: string;
+  faqs: { q: string; a: string }[];
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
 
 export type BlogRow = {
   id: number;

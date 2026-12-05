@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { verifyAdminPassword, signSession, ADMIN_COOKIE, isAdmin } from "@/lib/auth";
 import { sql, ensureBlogTable, ensureSettingsTable, ensureAppointmentsTable, type BlogRow, type AppointmentRow } from "@/lib/db";
-import { pingIndexNow } from "@/lib/seo";
+import { pingIndexNow, pingIndexNowDetailed } from "@/lib/seo";
 
 export async function loginAction(_prevState: { error?: string }, formData: FormData) {
   const password = String(formData.get("password") ?? "");
@@ -355,4 +355,98 @@ export async function deleteAppointmentAction(formData: FormData) {
     await sql`DELETE FROM appointments WHERE id = ${Number(id)}`;
   }
   revalidatePath("/admin/appointments");
+}
+
+// ---- SEO & Automation ----
+
+export async function triggerIndexNowAction(
+  _prevState: { ok?: boolean; message?: string; timestamp?: string } | null,
+  formData: FormData
+): Promise<{ ok: boolean; message: string; timestamp: string }> {
+  const timestamp = new Date().toLocaleTimeString("en-IN");
+  if (!(await isAdmin())) {
+    return { ok: false, message: "Not authorized.", timestamp };
+  }
+
+  const customPath = String(formData.get("customPath") ?? "").trim();
+  if (customPath) {
+    const res = await pingIndexNowDetailed([customPath]);
+    return { ok: res.ok, message: res.message, timestamp };
+  }
+
+  const corePaths = [
+    "/",
+    "/sexual-treatment-in-delhi",
+    "/services",
+    "/appointments",
+    "/treatments/hiv-treatment",
+    "/treatments/prep-pep",
+    "/treatments/sti-testing",
+    "/treatments/erectile-dysfunction",
+    "/treatments/premature-ejaculation",
+    "/treatments/low-libido",
+    "/treatments/performance-anxiety",
+    "/resources",
+    "/faqs",
+    "/about",
+    "/contact",
+    "/sitemap.xml",
+  ];
+
+  const dbPosts = await getAllPosts().catch(() => []);
+  const postPaths = dbPosts.map((p) => `/resources/${p.slug}`);
+  const res = await pingIndexNowDetailed([...corePaths, ...postPaths]);
+
+  revalidatePath("/sitemap.xml");
+  return { ok: res.ok, message: res.message, timestamp };
+}
+
+export async function publishGeneratedSeoPostAction(
+  _prevState: { ok?: boolean; error?: string; slug?: string } | null,
+  formData: FormData
+): Promise<{ ok?: boolean; error?: string; slug?: string }> {
+  if (!(await isAdmin())) return { error: "Not authorized." };
+  if (!sql) return { error: "Database is not configured (DATABASE_URL missing)." };
+
+  await ensureBlogTable();
+
+  const title = String(formData.get("title") ?? "").trim();
+  const slugInput = String(formData.get("slug") ?? "").trim();
+  const excerpt = String(formData.get("excerpt") ?? "").trim();
+  const tagsRaw = String(formData.get("tags") ?? "").trim();
+  const html = String(formData.get("html") ?? "").trim();
+  const cover = String(formData.get("cover") ?? "/images/service-hiv.svg").trim();
+  const date = new Date().toISOString().slice(0, 10);
+
+  if (!title || !excerpt || !html) {
+    return { error: "Title, meta description, and article HTML are required." };
+  }
+
+  const slug = slugInput || slugify(title);
+  const tags = tagsRaw
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+
+  try {
+    await sql`
+      INSERT INTO blog_posts (slug, title, date, excerpt, cover, tags, html)
+      VALUES (${slug}, ${title}, ${date}, ${excerpt}, ${cover}, ${tags}, ${html})
+    `;
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "Unknown error";
+    if (msg.includes("duplicate") || msg.includes("unique")) {
+      return { error: `Slug "${slug}" already exists. Change the slug and try again.` };
+    }
+    console.error("publishGeneratedSeoPostAction error", e);
+    return { error: "Could not publish generated post." };
+  }
+
+  revalidatePath("/resources");
+  revalidatePath(`/resources/${slug}`);
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/admin");
+  await pingIndexNow([`/resources/${slug}`, "/resources", "/sitemap.xml"]);
+
+  return { ok: true, slug };
 }

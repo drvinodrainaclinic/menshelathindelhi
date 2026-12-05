@@ -156,18 +156,37 @@ export function buildArticleJsonLd(params: {
   };
 }
 
+export type IndexNowResult = {
+  ok: boolean;
+  status?: number;
+  count: number;
+  message: string;
+};
+
 /**
  * Notify IndexNow-compatible search engines (Bing, Yandex, ChatGPT Search)
- * when content is created or updated. Fails silently so it never blocks admin actions.
+ * and return detailed status for the admin SEO dashboard.
  */
-export async function pingIndexNow(paths: string[]): Promise<void> {
+export async function pingIndexNowDetailed(paths: string[]): Promise<IndexNowResult> {
   const key = process.env.INDEXNOW_KEY?.trim();
-  if (!key || !paths.length) return;
+  const uniquePaths = Array.from(new Set(paths)).filter(Boolean);
+
+  if (!key) {
+    return {
+      ok: false,
+      count: 0,
+      message: "INDEXNOW_KEY env variable is not set. Add INDEXNOW_KEY in Vercel / .env and place <key>.txt in public/.",
+    };
+  }
+
+  if (!uniquePaths.length) {
+    return { ok: false, count: 0, message: "No URLs provided to submit." };
+  }
 
   try {
     const host = new URL(SITE_URL).host;
-    const urlList = paths.map((p) => absoluteUrl(p));
-    await fetch("https://api.indexnow.org/indexnow", {
+    const urlList = uniquePaths.map((p) => absoluteUrl(p));
+    const res = await fetch("https://api.indexnow.org/indexnow", {
       method: "POST",
       headers: { "Content-Type": "application/json; charset=utf-8" },
       body: JSON.stringify({
@@ -177,6 +196,37 @@ export async function pingIndexNow(paths: string[]): Promise<void> {
         urlList,
       }),
     });
+
+    if (res.ok) {
+      return {
+        ok: true,
+        status: res.status,
+        count: urlList.length,
+        message: `Submitted ${urlList.length} URL(s) to IndexNow (HTTP ${res.status}).`,
+      };
+    }
+
+    return {
+      ok: false,
+      status: res.status,
+      count: urlList.length,
+      message: `IndexNow returned HTTP ${res.status}. Verify /${key}.txt is accessible at ${SITE_URL}/${key}.txt.`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      count: 0,
+      message: err instanceof Error ? err.message : "IndexNow request failed.",
+    };
+  }
+}
+
+/**
+ * Non-blocking helper for blog create/update/import actions.
+ */
+export async function pingIndexNow(paths: string[]): Promise<void> {
+  try {
+    await pingIndexNowDetailed(paths);
   } catch (err) {
     console.warn("IndexNow ping skipped:", err);
   }

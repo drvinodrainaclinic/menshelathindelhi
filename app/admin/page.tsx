@@ -18,10 +18,14 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/new" className="btn btn-primary">+ Create Blog Post</Link>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3 mb-8">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-8">
         <Link href="/admin/new" className="card hover:!bg-[var(--muted)]">
           <h3 className="font-semibold">✍️ New Blog Post</h3>
           <p className="text-sm text-foreground/70 mt-1">Write and publish a new article.</p>
+        </Link>
+        <Link href="/admin/seo" className="card hover:!bg-[var(--muted)]">
+          <h3 className="font-semibold">🚀 SEO &amp; Automation</h3>
+          <p className="text-sm text-foreground/70 mt-1">IndexNow, schemas &amp; AEO blog generator.</p>
         </Link>
         <Link href="/admin/import" className="card hover:!bg-[var(--muted)]">
           <h3 className="font-semibold">📥 Import Posts</h3>

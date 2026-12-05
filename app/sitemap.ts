@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { getAllPosts } from "@/lib/actions";
+import { getProgrammaticPages } from "@/lib/growth-actions";
 import { SITE_URL } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -61,6 +62,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({
       url: `${SITE_URL}/resources/${post.slug}`,
       lastModified: post.date ? new Date(post.date) : now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  }
+
+  // Include programmatic local SEO pages (/care/[slug])
+  const progPages = await getProgrammaticPages().catch(() => []);
+  for (const p of progPages) {
+    if (!p.slug) continue;
+    entries.push({
+      url: `${SITE_URL}/care/${p.slug}`,
+      lastModified: p.updated_at ? new Date(p.updated_at) : now,
       changeFrequency: "monthly",
       priority: 0.75,
     });
