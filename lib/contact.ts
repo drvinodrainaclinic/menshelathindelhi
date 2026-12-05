@@ -15,3 +15,8 @@ export const MAPS_LINK =
 
 export const ADDRESS_SHORT = "E-34, Ekta Apartment, Saket, near Malviya Nagar Metro, New Delhi 110017";
 export const HOURS_SHORT = "Mon–Sat 10 AM–7 PM · Sun 12–3 PM";
+
+// Official social profiles — used in footer, menus and schema.org sameAs
+export const INSTAGRAM_URL = "https://www.instagram.com/rainadrvinod/";
+export const YOUTUBE_URL = "https://www.youtube.com/@drvinodbhartiraina";
+export const SOCIAL_PROFILES = [YOUTUBE_URL, INSTAGRAM_URL];

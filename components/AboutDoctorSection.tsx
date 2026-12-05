@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Award, BadgeCheck, ArrowRight } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 
 const POINTS = [
   "25+ years treating HIV, STIs and male sexual health problems",
@@ -53,6 +54,7 @@ export default function AboutDoctorSection() {
             </Link>
             <Link href="/appointments" className="btn btn-primary">Consult Dr. Raina</Link>
           </div>
+          <SocialLinks className="mt-5" />
         </div>
       </div>
     </section>

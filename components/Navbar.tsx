@@ -7,9 +7,9 @@ import TreatmentMegaMenu from "@/components/TreatmentMegaMenu";
 import ResourcesMegaMenu from "@/components/ResourcesMegaMenu";
 import ServicesMegaMenu from "@/components/ServicesMegaMenu";
 import { useEffect, useRef, useState } from "react";
-import { Phone, Search, X, ChevronDown, MessageCircle } from "lucide-react";
+import { Phone, Search, X, ChevronDown, MessageCircle, Instagram, Youtube } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
-import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink, INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/contact";
 
 type MobileLink = { href: string; label: string; strong?: boolean };
 const MOBILE_GROUPS: { id: string; label: string; links: MobileLink[] }[] = [
@@ -305,6 +305,14 @@ export default function Navbar() {
             <TrackedLink track="whatsapp_mobile_menu" href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
               <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
             </TrackedLink>
+          </div>
+          <div className="flex items-center justify-center gap-5 pt-1 text-sm font-semibold text-foreground/70">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 hover:text-[#dd2a7b]">
+              <Instagram className="h-4 w-4" aria-hidden /> Instagram
+            </a>
+            <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 hover:text-red-600">
+              <Youtube className="h-4 w-4" aria-hidden /> YouTube
+            </a>
           </div>
         </div>
       </div>

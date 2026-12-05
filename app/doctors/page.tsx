@@ -6,7 +6,9 @@ import CTASection from "@/components/CTASection";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import VideoSection from "@/components/video/VideoSection";
-import { videosByCategory, YOUTUBE_CHANNEL_URL } from "@/data/youtube";
+import { videosByCategory } from "@/data/youtube";
+import SocialLinks from "@/components/SocialLinks";
+import { SOCIAL_PROFILES } from "@/lib/contact";
 
 export const metadata = {
   title: { absolute: "Dr. Vinod Raina | HIV Doctor & Sexologist in Saket, Delhi" },
@@ -36,7 +38,7 @@ const physicianJsonLd = {
     "Best Sexologist in Delhi (2012) - Prime Time Research Media",
   ],
   worksFor: { "@id": `${SITE_URL}/#clinic` },
-  sameAs: [YOUTUBE_CHANNEL_URL],
+  sameAs: SOCIAL_PROFILES,
   address: {
     "@type": "PostalAddress",
     streetAddress: "E-34, Ekta Apartment, Saket, opposite Malviya Nagar Metro Station",
@@ -89,6 +91,8 @@ export default function DoctorsPage() {
             <Link href="/appointments" className="btn btn-primary btn-lg">Book with Dr. Raina</Link>
             <Link href="/about" className="btn btn-ghost btn-lg">About the clinic</Link>
           </div>
+          <p className="mt-6 text-sm font-semibold text-foreground/70">Follow Dr. Raina for daily health tips</p>
+          <SocialLinks className="mt-2" />
         </div>
       </section>
       <VideoSection

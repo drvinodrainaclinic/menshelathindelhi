@@ -1,4 +1,5 @@
 import type { SiteSettings } from "@/lib/settings";
+import { SOCIAL_PROFILES } from "@/lib/contact";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://menshealthindelhi.co.in"
@@ -30,7 +31,7 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
       "https://www.google.com/maps/search/?api=1&query=" +
       encodeURIComponent("Dr. Vinod Raina Clinic, E-34 Ekta Apartment, Saket, New Delhi 110017"),
     isAcceptingNewPatients: true,
-    sameAs: ["https://www.youtube.com/@drvinodbhartiraina"],
+    sameAs: SOCIAL_PROFILES,
     knowsLanguage: ["en", "hi"],
     address: {
       "@type": "PostalAddress",
@@ -98,7 +99,7 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
         "Best Sexologist in Delhi (2012) - Prime Time Research Media",
       ],
       sameAs: [
-        "https://www.youtube.com/@drvinodbhartiraina",
+        ...SOCIAL_PROFILES,
         SITE_URL,
         absoluteUrl("/about"),
         absoluteUrl("/doctors"),
