@@ -8,6 +8,10 @@ import {
   createProgrammaticPagesBulkAction,
   deleteProgrammaticPageAction,
 } from "@/lib/growth-actions";
+import {
+  suggestInternalLinksAction,
+  saveBlogDraftForReviewAction,
+} from "@/lib/growth-engine";
 import type { ProgrammaticPageRow } from "@/lib/db";
 
 type TabId =
@@ -80,6 +84,8 @@ export default function SeoAutomationClient({
   const [pubState, pubAction, pubPending] = useActionState(publishGeneratedSeoPostAction, null);
   const [claudeState, claudeAction, claudePending] = useActionState(generateWithClaudeAction, null);
   const [bulkState, bulkAction, bulkPending] = useActionState(createProgrammaticPagesBulkAction, null);
+  const [linkState, linkAction, linkPending] = useActionState(suggestInternalLinksAction, null);
+  const [draftState, draftAction, draftPending] = useActionState(saveBlogDraftForReviewAction, null);
 
   // 01 Content state
   const [contentTopic, setContentTopic] = useState("Emergency PEP Treatment Within 72 Hours in Delhi");
@@ -275,10 +281,26 @@ export default function SeoAutomationClient({
                 className="w-full rounded-md border border-black/15 dark:border-white/15 bg-background px-3 py-2 text-xs font-mono"
               />
             </div>
-            <button type="submit" disabled={pubPending} className="btn btn-primary">
-              {pubPending ? "Publishing..." : "Publish & Auto-Index"}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="submit" disabled={pubPending} className="btn btn-primary">
+                {pubPending ? "Publishing..." : "Publish & Auto-Index"}
+              </button>
+              <button
+                type="submit"
+                formAction={draftAction}
+                disabled={draftPending}
+                className="btn btn-ghost border border-black/15 dark:border-white/15"
+              >
+                {draftPending ? "Saving Draft..." : "Save as Draft (Human Review)"}
+              </button>
+            </div>
             {pubState?.error && <p className="text-sm text-red-600">{pubState.error}</p>}
+            {draftState?.error && <p className="text-sm text-red-600">{draftState.error}</p>}
+            {draftState?.ok && (
+              <p className="text-sm text-amber-700 dark:text-amber-300">
+                Saved to Human Review Queue (unpublished draft). Edit &amp; approve from Dashboard.
+              </p>
+            )}
             {pubState?.ok && pubState.slug && (
               <p className="text-sm text-emerald-700 dark:text-emerald-300">
                 Published &amp; Indexed!{" "}
@@ -286,6 +308,39 @@ export default function SeoAutomationClient({
                   Open /resources/{pubState.slug} →
                 </Link>
               </p>
+            )}
+          </form>
+
+          {/* Internal Linking Engine */}
+          <form action={linkAction} className="card space-y-3">
+            <h4 className="font-semibold">Internal Linking Engine</h4>
+            <p className="text-xs text-foreground/70">
+              Automatically finds relevant treatment pages &amp; older blog posts to link inside your new article.
+            </p>
+            <input type="hidden" name="text" value={`${title} ${excerpt} ${html}`} />
+            <button type="submit" disabled={linkPending} className="btn btn-ghost text-sm border border-black/15">
+              {linkPending ? "Scanning Site..." : "Suggest Internal Links for This Draft"}
+            </button>
+            {linkState?.links && (
+              <ul className="divide-y divide-black/10 dark:divide-white/10 text-sm pt-2">
+                {linkState.links.map((l) => (
+                  <li key={l.url} className="py-2 flex items-center justify-between gap-2">
+                    <div>
+                      <span className="font-medium">{l.title}</span>{" "}
+                      <span className="text-xs text-foreground/60">({l.url})</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setHtml((prev) => `${prev}\n<p>Related care: <a href="${l.url}">${l.title}</a></p>`)
+                      }
+                      className="btn btn-ghost !py-1 !px-2 text-xs"
+                    >
+                      + Insert Link
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
           </form>
         </div>

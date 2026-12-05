@@ -15,6 +15,8 @@ import {
   LogOut,
   Menu,
   X,
+  Activity,
+  Bot,
 } from "lucide-react";
 
 const NAV_GROUPS = [
@@ -23,6 +25,8 @@ const NAV_GROUPS = [
     items: [
       { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
       { href: "/admin/seo", label: "SEO & AI Growth", icon: Sparkles },
+      { href: "/admin/audit", label: "Crawl & CWV Audit", icon: Activity },
+      { href: "/admin/ai-visibility", label: "AI Visibility (GEO)", icon: Bot },
     ],
   },
   {

@@ -84,6 +84,25 @@ export async function ensureTreatmentsTable() {
   )`;
 }
 
+export async function ensureSeoTables() {
+  if (!sql) return;
+  await sql`CREATE TABLE IF NOT EXISTS ai_visibility_checks (
+    id BIGSERIAL PRIMARY KEY,
+    query TEXT NOT NULL,
+    engine TEXT NOT NULL,
+    cited BOOLEAN NOT NULL DEFAULT FALSE,
+    snippet TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`;
+  await sql`CREATE TABLE IF NOT EXISTS seo_audit_logs (
+    id BIGSERIAL PRIMARY KEY,
+    total_pages INTEGER NOT NULL DEFAULT 0,
+    issues_count INTEGER NOT NULL DEFAULT 0,
+    summary JSONB NOT NULL DEFAULT '{}',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`;
+}
+
 export async function ensureAllTables() {
   await Promise.all([
     ensureAppointmentsTable(),
@@ -91,8 +110,26 @@ export async function ensureAllTables() {
     ensureSettingsTable(),
     ensureProgrammaticPagesTable(),
     ensureTreatmentsTable(),
+    ensureSeoTables(),
   ]);
 }
+
+export type AiVisibilityRow = {
+  id: number;
+  query: string;
+  engine: string;
+  cited: boolean;
+  snippet: string;
+  created_at: string;
+};
+
+export type SeoAuditLogRow = {
+  id: number;
+  total_pages: number;
+  issues_count: number;
+  summary: Record<string, unknown>;
+  created_at: string;
+};
 
 export type TreatmentRow = {
   id: number;

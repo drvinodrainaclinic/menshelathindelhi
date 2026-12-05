@@ -82,6 +82,11 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
         "Dr. B.R. Ambedkar Seva Ratna Award (2012) - Best Sexologist Doctor in Delhi",
         "Best Sexologist in Delhi (2012) - Prime Time Research Media",
       ],
+      sameAs: [
+        SITE_URL,
+        absoluteUrl("/about"),
+        absoluteUrl("/doctors"),
+      ],
       worksFor: { "@id": `${SITE_URL}/#clinic` },
     },
   };
