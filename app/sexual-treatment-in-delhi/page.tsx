@@ -3,15 +3,33 @@ import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, buildArticleJsonLd } from "@/lib/seo";
 
 export const metadata = {
   title: "Sexual Treatment in Delhi | Dr. Vinod Raina Clinic",
   description: "Confidential sexual health treatment in Delhi: counselling, STI testing and treatment, PrEP/PEP, and comprehensive HIV care.",
+  alternates: { canonical: "/sexual-treatment-in-delhi" },
+  openGraph: {
+    title: "Sexual Treatment in Delhi | Dr. Vinod Raina Clinic",
+    description: "Confidential sexual health treatment in Delhi: counselling, STI testing and treatment, PrEP/PEP, and comprehensive HIV care.",
+    url: absoluteUrl("/sexual-treatment-in-delhi"),
+    type: "website",
+  },
 };
 
 export default function SexualTreatmentPage() {
   return (
     <div className="container-page section">
+      <JsonLd
+        data={buildArticleJsonLd({
+          title: "Sexual Treatment in Delhi | Dr. Vinod Raina Clinic",
+          description:
+            "Confidential sexual health treatment in Delhi: counselling, STI testing and treatment, PrEP/PEP, and comprehensive HIV care.",
+          url: absoluteUrl("/sexual-treatment-in-delhi"),
+          tags: ["Sexual Treatment in Delhi", "HIV Care", "PEP", "PrEP", "STI Testing", "ED", "PE"],
+        })}
+      />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Treatment" }]} />
       {/* Hero */}
       <section className="hero-gradient rounded-2xl border border-black/10 dark:border-white/10 p-6 sm:p-10 grid gap-8 sm:grid-cols-2 sm:items-center mb-10">

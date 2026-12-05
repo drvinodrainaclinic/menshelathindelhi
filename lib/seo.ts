@@ -1,0 +1,183 @@
+import type { SiteSettings } from "@/lib/settings";
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.menshealthindelhi.com"
+).replace(/\/+$/, "");
+
+export const CLINIC_NAME = "Dr. Vinod Raina Clinic";
+export const DOCTOR_NAME = "Dr. Vinod Raina";
+
+export function absoluteUrl(path = ""): string {
+  if (!path) return SITE_URL;
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "@id": `${SITE_URL}/#clinic`,
+    name: settings.clinicName || CLINIC_NAME,
+    url: pageUrl,
+    telephone: settings.phone,
+    email: settings.email,
+    image: absoluteUrl("/images/hero.svg"),
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress:
+        settings.address ||
+        "E-34, EKTA APARTMENT, Saket, Near Opposite, Malviya Nagar Metro Station",
+      addressLocality: "New Delhi",
+      addressRegion: "Delhi",
+      postalCode: "110017",
+      addressCountry: "IN",
+    },
+    areaServed: [
+      { "@type": "City", name: "New Delhi" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "10:00",
+        closes: "19:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Sunday"],
+        opens: "12:00",
+        closes: "15:00",
+      },
+    ],
+    medicalSpecialty: [
+      "InfectiousDisease",
+      "Urologic",
+      "PrimaryCare",
+    ],
+    availableService: [
+      { "@type": "MedicalTherapy", name: "HIV Treatment & ART Care" },
+      { "@type": "MedicalTherapy", name: "PEP (Post-Exposure Prophylaxis) within 72 hours" },
+      { "@type": "MedicalTherapy", name: "PrEP (Pre-Exposure Prophylaxis)" },
+      { "@type": "MedicalTest", name: "Confidential STI / STD Testing & Treatment" },
+      { "@type": "MedicalTherapy", name: "Erectile Dysfunction (ED) Treatment" },
+      { "@type": "MedicalTherapy", name: "Premature Ejaculation (PE) Treatment" },
+      { "@type": "MedicalTherapy", name: "Low Libido & Performance Anxiety Care" },
+    ],
+    founder: {
+      "@type": "Physician",
+      "@id": `${SITE_URL}/#doctor`,
+      name: DOCTOR_NAME,
+      medicalSpecialty: ["InfectiousDisease", "SexualHealth"],
+      award: [
+        "Dr. B.R. Ambedkar Seva Ratna Award (2012) - Best Sexologist Doctor in Delhi",
+        "Best Sexologist in Delhi (2012) - Prime Time Research Media",
+      ],
+      worksFor: { "@id": `${SITE_URL}/#clinic` },
+    },
+  };
+}
+
+export function buildFaqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: { href?: string; label: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.label,
+      ...(item.href ? { item: absoluteUrl(item.href) } : {}),
+    })),
+  };
+}
+
+export function buildArticleJsonLd(params: {
+  title: string;
+  description: string;
+  url: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  tags?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["MedicalWebPage", "Article"],
+    headline: params.title,
+    description: params.description,
+    url: params.url,
+    mainEntityOfPage: params.url,
+    ...(params.image ? { image: absoluteUrl(params.image) } : {}),
+    datePublished: params.datePublished || new Date().toISOString(),
+    dateModified: params.dateModified || params.datePublished || new Date().toISOString(),
+    author: {
+      "@type": "Physician",
+      name: DOCTOR_NAME,
+      url: absoluteUrl("/doctors"),
+    },
+    reviewedBy: {
+      "@type": "Physician",
+      name: DOCTOR_NAME,
+      url: absoluteUrl("/about"),
+    },
+    publisher: {
+      "@type": "MedicalClinic",
+      name: CLINIC_NAME,
+      url: SITE_URL,
+    },
+    ...(params.tags?.length ? { keywords: params.tags.join(", ") } : {}),
+    inLanguage: "en-IN",
+  };
+}
+
+/**
+ * Notify IndexNow-compatible search engines (Bing, Yandex, ChatGPT Search)
+ * when content is created or updated. Fails silently so it never blocks admin actions.
+ */
+export async function pingIndexNow(paths: string[]): Promise<void> {
+  const key = process.env.INDEXNOW_KEY?.trim();
+  if (!key || !paths.length) return;
+
+  try {
+    const host = new URL(SITE_URL).host;
+    const urlList = paths.map((p) => absoluteUrl(p));
+    await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host,
+        key,
+        keyLocation: absoluteUrl(`/${key}.txt`),
+        urlList,
+      }),
+    });
+  } catch (err) {
+    console.warn("IndexNow ping skipped:", err);
+  }
+}

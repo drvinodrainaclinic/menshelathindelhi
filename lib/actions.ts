@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { verifyAdminPassword, signSession, ADMIN_COOKIE, isAdmin } from "@/lib/auth";
 import { sql, ensureBlogTable, ensureSettingsTable, ensureAppointmentsTable, type BlogRow, type AppointmentRow } from "@/lib/db";
+import { pingIndexNow } from "@/lib/seo";
 
 export async function loginAction(_prevState: { error?: string }, formData: FormData) {
   const password = String(formData.get("password") ?? "");
@@ -79,7 +80,10 @@ export async function createPostAction(_prevState: { error?: string }, formData:
   }
 
   revalidatePath("/resources");
+  revalidatePath(`/resources/${slug}`);
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin");
+  await pingIndexNow([`/resources/${slug}`, "/resources", "/sitemap.xml"]);
   redirect("/admin");
 }
 
@@ -129,7 +133,9 @@ export async function updatePostAction(_prevState: { error?: string }, formData:
 
   revalidatePath("/resources");
   revalidatePath("/resources/" + slug);
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin");
+  await pingIndexNow([`/resources/${slug}`, "/resources", "/sitemap.xml"]);
   redirect("/admin");
 }
 
@@ -143,6 +149,7 @@ export async function deletePostAction(formData: FormData) {
   }
 
   revalidatePath("/resources");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin");
 }
 
@@ -191,6 +198,7 @@ export async function importPostsAction(
 
   const result: ImportResult = { imported: 0, skipped: 0, errors: [] };
 
+  const importedSlugs: string[] = [];
   for (const item of list) {
     const obj = (item ?? {}) as Record<string, unknown>;
     const title = typeof obj.title === "string" ? obj.title.trim() : "";
@@ -220,6 +228,7 @@ export async function importPostsAction(
         VALUES (${slug}, ${title}, ${date || null}, ${excerpt}, ${cover}, ${tags}, ${html})
       `;
       result.imported++;
+      importedSlugs.push(`/resources/${slug}`);
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Unknown error";
       if (msg.includes("duplicate") || msg.includes("unique")) {
@@ -232,7 +241,11 @@ export async function importPostsAction(
   }
 
   revalidatePath("/resources");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin");
+  if (importedSlugs.length) {
+    await pingIndexNow([...importedSlugs, "/resources", "/sitemap.xml"]);
+  }
 
   return result;
 }
