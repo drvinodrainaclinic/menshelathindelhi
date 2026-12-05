@@ -1,8 +1,18 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
-  title: "VIP Consultation | Dr. Vinod Raina Clinic",
-  description: "Private VIP and Super VIP consultations with the highest confidentiality and convenience.",
+  title: "VIP Confidential Consultation – Delhi & Pan India",
+  description:
+    "Private VIP and Super VIP consultations with Dr. Vinod Raina — highest confidentiality, priority slots, in-clinic or online.",
+  alternates: { canonical: "/services/vip-consultation" },
+  openGraph: {
+    title: "VIP Confidential Consultation – Delhi & Pan India | Dr. Vinod Raina Clinic",
+    description:
+      "Private VIP and Super VIP consultations with Dr. Vinod Raina — highest confidentiality, priority slots, in-clinic or online.",
+    url: "/services/vip-consultation",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 function PriceCard({ title, subtitle, price, cta }: { title: string; subtitle: string; price: string; cta: string }) {

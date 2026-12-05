@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, buildArticleJsonLd } from "@/lib/seo";
 
 export const metadata = {
-  title: "Sexual Treatment in Delhi | Dr. Vinod Raina Clinic",
+  title: "Sexual Treatment in Delhi – HIV, STD, ED & PE Care",
   description: "Confidential sexual health treatment in Delhi: counselling, STI testing and treatment, PrEP/PEP, and comprehensive HIV care.",
   alternates: { canonical: "/sexual-treatment-in-delhi" },
   openGraph: {
@@ -45,7 +45,7 @@ export default function SexualTreatmentPage() {
           </div>
         </div>
         <div className="relative h-56 sm:h-80 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/60 dark:bg-black/40">
-          <Image src="https://picsum.photos/seed/treatments-hero/1200/900" alt="Treatments overview" fill className="object-cover" />
+          <Image src="/images/banner-treatments.svg" alt="Sexual health and HIV treatment in Delhi" fill className="object-cover" />
         </div>
       </section>
 

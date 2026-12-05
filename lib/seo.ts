@@ -22,8 +22,15 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
     url: pageUrl,
     telephone: settings.phone,
     email: settings.email,
-    image: absoluteUrl("/images/hero.svg"),
-    priceRange: "$$",
+    image: absoluteUrl("/og-image.jpg"),
+    logo: absoluteUrl("/og-image.jpg"),
+    priceRange: "₹₹",
+    currenciesAccepted: "INR",
+    hasMap:
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("Dr. Vinod Raina Clinic, E-34 Ekta Apartment, Saket, New Delhi 110017"),
+    isAcceptingNewPatients: true,
+    knowsLanguage: ["en", "hi"],
     address: {
       "@type": "PostalAddress",
       streetAddress:
@@ -37,6 +44,10 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
     areaServed: [
       { "@type": "City", name: "New Delhi" },
       { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      { "@type": "Place", name: "Saket" },
+      { "@type": "Place", name: "Malviya Nagar" },
+      { "@type": "City", name: "Gurugram" },
+      { "@type": "City", name: "Noida" },
     ],
     openingHoursSpecification: [
       {
@@ -77,7 +88,10 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
       "@type": "Physician",
       "@id": `${SITE_URL}/#doctor`,
       name: DOCTOR_NAME,
-      medicalSpecialty: ["InfectiousDisease", "SexualHealth"],
+      image: absoluteUrl("/images/doctor-illustration.svg"),
+      url: absoluteUrl("/about"),
+      telephone: settings.phone,
+      medicalSpecialty: ["InfectiousDisease", "Urologic"],
       award: [
         "Dr. B.R. Ambedkar Seva Ratna Award (2012) - Best Sexologist Doctor in Delhi",
         "Best Sexologist in Delhi (2012) - Prime Time Research Media",

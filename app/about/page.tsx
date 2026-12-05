@@ -1,6 +1,16 @@
 export const metadata = {
-  title: "About | Dr. Vinod Raina Clinic",
-  description: "Our mission, approach, and clinical expertise in HIV treatment and sexual health.",
+  title: { absolute: "About Dr. Vinod Raina | HIV Specialist & Sexologist in Delhi" },
+  description:
+    "Dr. Vinod Raina has 20+ years of experience in HIV treatment, PEP/PrEP, STI care and men's sexual health. Award-winning sexologist in Saket, New Delhi.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Dr. Vinod Raina – HIV Specialist & Sexologist in Delhi | Dr. Vinod Raina Clinic",
+    description:
+      "Dr. Vinod Raina has 20+ years of experience in HIV treatment, PEP/PrEP, STI care and men's sexual health. Award-winning sexologist in Saket, New Delhi.",
+    url: "/about",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 import Image from "next/image";
@@ -28,7 +38,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="relative w-full sm:w-72 h-36 sm:h-32 rounded-xl overflow-hidden border border-black/10">
-            <Image src="https://picsum.photos/seed/about-hero/800/400" alt="Clinic team and patient support" fill sizes="(max-width: 640px) 100vw, 18rem" className="object-cover" priority />
+            <Image src="/images/banner-about.svg" alt="Dr. Vinod Raina Clinic in Saket, New Delhi" fill sizes="(max-width: 640px) 100vw, 18rem" className="object-cover" priority />
           </div>
         </div>
       </header>

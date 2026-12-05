@@ -2,8 +2,18 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Privacy Policy | Dr. Vinod Raina Clinic",
-  description: "How we protect your privacy and manage your information.",
+  title: "Privacy Policy",
+  description:
+    "How Dr. Vinod Raina Clinic protects your privacy, medical records and personal information.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy Policy | Dr. Vinod Raina Clinic",
+    description:
+      "How Dr. Vinod Raina Clinic protects your privacy, medical records and personal information.",
+    url: "/privacy",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function PrivacyPage() {
@@ -14,8 +24,8 @@ export default function PrivacyPage() {
       <p className="text-foreground/80 mb-6 max-w-prose">We protect your dignity and data at every step—online and in clinic.</p>
       <div className="rounded-xl overflow-hidden border border-black/10 mb-8 relative h-40 sm:h-60">
         <Image
-          src="https://picsum.photos/seed/privacy-hero/1600/600"
-          alt="Privacy"
+          src="/images/banner-privacy.svg"
+          alt="Patient privacy and confidentiality at Dr. Vinod Raina Clinic"
           fill
           sizes="(max-width: 640px) 100vw, 1200px"
           className="object-cover"

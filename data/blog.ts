@@ -15,7 +15,7 @@ export const blogPosts: BlogPost[] = [
     date: "2025-09-01",
     excerpt:
       "A practical guide to ART, monitoring, U=U, and how to choose a clinic that respects privacy and provides clear information.",
-    cover: "https://picsum.photos/seed/blog-hiv/1200/700",
+    cover: "/images/blog-hiv-treatment.webp",
     tags: ["HIV", "ART", "Delhi"],
     html: `
       <h2>Getting Started with ART</h2>
@@ -32,7 +32,7 @@ export const blogPosts: BlogPost[] = [
     date: "2025-09-05",
     excerpt:
       "If you think you were exposed to HIV, timing matters. Learn how PEP works and what to do in the first 72 hours.",
-    cover: "https://picsum.photos/seed/blog-pep/1200/700",
+    cover: "/images/blog-pep-72-hours.webp",
     tags: ["PEP", "Urgent", "Delhi"],
     html: `
       <h2>Why Timing Matters</h2>
@@ -47,7 +47,7 @@ export const blogPosts: BlogPost[] = [
     date: "2025-09-10",
     excerpt:
       "A discreet, guideline-based approach to screening, treatment, partner notification, and re-testing intervals.",
-    cover: "https://picsum.photos/seed/blog-sti/1200/700",
+    cover: "/images/blog-sti-testing.webp",
     tags: ["STI", "Testing", "Privacy"],
     html: `
       <h2>Screening Basics</h2>

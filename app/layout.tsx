@@ -38,9 +38,11 @@ export const metadata: Metadata = {
     "Confidential STI testing Delhi",
   ],
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "/",
-  },
+  // NOTE: canonical is set per page. A root-level canonical of "/" was being inherited by every
+  // page without its own, telling Google that About/Services/FAQs etc. were duplicates of the homepage.
+  applicationName: CLINIC_NAME,
+  category: "health",
+  formatDetection: { telephone: true, address: true, email: true },
   openGraph: {
     title: "Dr. Vinod Raina Clinic | HIV Treatment & Sexual Health in Delhi",
     description:
@@ -49,12 +51,21 @@ export const metadata: Metadata = {
     locale: "en_IN",
     siteName: CLINIC_NAME,
     url: SITE_URL,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Dr. Vinod Raina Clinic — HIV treatment and men's sexual health clinic in Delhi",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Dr. Vinod Raina Clinic | HIV Treatment & Sexual Health in Delhi",
     description:
       "Confidential, evidence-based HIV treatment, PEP/PrEP, and men's sexual health care in New Delhi.",
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -74,7 +85,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#dc2626",
+  themeColor: "#0f766e",
 };
 
 export default async function RootLayout({
@@ -118,8 +129,9 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
         <Navbar />
-        <main className="min-h-[calc(100vh-64px)]">{children}</main>
+        <main id="main" className="min-h-[calc(100vh-64px)]">{children}</main>
         <ClientRoot />
         <Footer />
       </body>

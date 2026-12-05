@@ -1,6 +1,16 @@
 export const metadata = {
-  title: "Terms of Service | Dr. Vinod Raina Clinic",
-  description: "Terms governing the use of this website and services.",
+  title: "Terms of Service",
+  description:
+    "Terms governing the use of the Dr. Vinod Raina Clinic website and services.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "Terms of Service | Dr. Vinod Raina Clinic",
+    description:
+      "Terms governing the use of the Dr. Vinod Raina Clinic website and services.",
+    url: "/terms",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function TermsPage() {

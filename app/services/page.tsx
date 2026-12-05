@@ -7,8 +7,18 @@ import ProcessSection from "@/components/ProcessSection";
 import CTASection from "@/components/CTASection";
 
 export const metadata = {
-  title: "Services | Dr. Vinod Raina Clinic",
-  description: "HIV treatment, PrEP/PEP, STI testing, and comprehensive sexual health services.",
+  title: "HIV, PEP/PrEP, STI & Sexual Health Services in Delhi",
+  description:
+    "Complete HIV treatment, emergency PEP within 72 hours, PrEP, confidential STI testing and ED/PE care at Dr. Vinod Raina Clinic, Saket, New Delhi.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "HIV, PEP/PrEP, STI & Sexual Health Services in Delhi | Dr. Vinod Raina Clinic",
+    description:
+      "Complete HIV treatment, emergency PEP within 72 hours, PrEP, confidential STI testing and ED/PE care at Dr. Vinod Raina Clinic, Saket, New Delhi.",
+    url: "/services",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function ServicesPage() {
@@ -30,8 +40,8 @@ export default function ServicesPage() {
           </div>
           <div className="relative w-full sm:w-72 h-36 sm:h-32 rounded-xl overflow-hidden border border-black/10">
             <Image
-              src="https://picsum.photos/seed/services-hero/800/400"
-              alt="Illustration representing clinic services"
+              src="/images/banner-services.svg"
+              alt="HIV and sexual health services at Dr. Vinod Raina Clinic, Delhi"
               fill
               sizes="(max-width: 640px) 100vw, 18rem"
               className="object-cover"

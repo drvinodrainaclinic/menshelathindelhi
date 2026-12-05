@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: "Contact Dr. Vinod Raina Clinic | Saket, New Delhi",
+  title: "Contact & Directions – Saket, New Delhi",
   description:
     "Contact Dr. Vinod Raina Clinic in Saket, New Delhi (near Malviya Nagar Metro Station) for confidential HIV treatment, PEP/PrEP, and men's sexual health appointments.",
   alternates: { canonical: "/contact" },

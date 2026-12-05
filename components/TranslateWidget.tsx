@@ -58,7 +58,7 @@ export default function TranslateWidget() {
   return (
     <div
       id="google_translate_element"
-      className="hidden md:block fixed bottom-4 right-4 z-40 rounded-full bg-white/90 border border-black/10 px-3 py-2 shadow-sm"
+      className="hidden md:block fixed bottom-7 right-24 z-40 rounded-full bg-white/90 border border-black/10 px-3 py-2 shadow-sm"
       aria-label="Translate this page"
       title="Translate"
     />

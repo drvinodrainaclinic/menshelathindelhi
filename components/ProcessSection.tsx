@@ -1,48 +1,46 @@
-export default function ProcessSection() {
-  const steps = [
-    {
-      title: "Initial Consultation",
-      desc: "First meeting to understand concerns, set goals, and determine the right fit.",
-    },
-    {
-      title: "Clinical Assessment",
-      desc: "Collect psychological, emotional, and behavioral data via interviews and questionnaires.",
-    },
-    {
-      title: "Diagnosis & Plan",
-      desc: "Identify conditions based on results and create a personalized treatment plan.",
-    },
-    {
-      title: "Follow‑Up & Support",
-      desc: "Regular reviews, progress tracking, and adjustments as needs evolve.",
-    },
-  ];
+import Image from "next/image";
 
+const STEPS = [
+  { title: "Book privately", desc: "Book online, call or WhatsApp. A first name and phone number are enough to start." },
+  { title: "Confidential consultation", desc: "Discuss symptoms or exposure one-to-one with the doctor — in clinic or by video." },
+  { title: "Only the tests you need", desc: "Targeted labs (HIV, STI panel, hormones) explained in plain language." },
+  { title: "Treatment & follow-up", desc: "A clear written plan, medicines and scheduled reviews until you are better." },
+];
+
+export default function ProcessSection() {
   return (
-    <section className="section">
-      <div className="flex items-end justify-between gap-4 mb-6">
+    <section className="section" aria-labelledby="process-title">
+      <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
-          <span className="badge">How It Works</span>
-          <h2 className="mt-3 text-3xl font-semibold">Structured Path to Care</h2>
-          <p className="mt-2 text-foreground/80 max-w-prose">
-            Understanding through connection. Our step‑by‑step process is designed to be clear and supportive.
+          <span className="eyebrow">How it works</span>
+          <h2 id="process-title" className="section-title mt-2">Your visit in 4 simple steps</h2>
+          <p className="mt-3 lead max-w-xl">
+            We keep every step simple, quick and private — so you can focus on getting better.
           </p>
+          <ol className="mt-8 grid gap-5">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-white font-bold">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-bold text-lg">{s.title}</h3>
+                  <p className="text-foreground/75 mt-1">{s.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="overflow-hidden rounded-3xl border border-black/5">
+          <Image
+            src="/images/care-pathway.svg"
+            alt="Treatment pathway at Dr. Vinod Raina Clinic: talk, test, treat and follow-up"
+            width={800}
+            height={640}
+            className="h-auto w-full"
+          />
         </div>
       </div>
-
-      <ol className="relative border-l border-black/10 dark:border-white/10 pl-6 grid gap-6">
-        {steps.map((s, i) => (
-          <li key={s.title} className="card bg-white/70 dark:bg-black/30">
-            <div className="flex items-start gap-4">
-              <span className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand-contrast)] text-[var(--brand)] font-semibold border border-black/10 dark:border-white/10">{i + 1}</span>
-              <div>
-                <h3 className="font-semibold">{s.title}</h3>
-                <p className="text-sm text-foreground/80 mt-1">{s.desc}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

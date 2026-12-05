@@ -6,6 +6,9 @@ import TreatmentMegaMenu from "@/components/TreatmentMegaMenu";
 import ResourcesMegaMenu from "@/components/ResourcesMegaMenu";
 import ServicesMegaMenu from "@/components/ServicesMegaMenu";
 import { useRef, useState } from "react";
+import { Phone, ShieldCheck, Search } from "lucide-react";
+import TrackedLink from "@/components/TrackedLink";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 
 const navItems = [
   { href: "/about", label: "About Us" },
@@ -26,8 +29,14 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 glass">
       <div className="container-page">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="font-semibold text-lg hover:text-[var(--brand)] transition-colors">
-            Dr. Vinod Raina Clinic
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Dr. Vinod Raina Clinic — home">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand)] text-white shadow-sm">
+              <ShieldCheck className="h-5 w-5" aria-hidden />
+            </span>
+            <span className="leading-tight">
+              <span className="block font-extrabold text-[15px] sm:text-base text-[var(--ink)] group-hover:text-[var(--brand)] transition-colors">Dr. Vinod Raina Clinic</span>
+              <span className="hidden sm:block text-[11px] font-medium text-foreground/60">HIV &amp; Sexual Health · Saket, Delhi</span>
+            </span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm">
             {navItems.map((item) => {
@@ -75,10 +84,13 @@ export default function Navbar() {
             <button
               onClick={() => document.dispatchEvent(new CustomEvent("open-search"))}
               aria-label="Search"
-              className="hidden sm:inline-flex btn btn-ghost text-sm"
+              className="hidden sm:inline-flex btn btn-ghost text-sm px-3"
             >
-              Search
+              <Search className="h-4 w-4" aria-hidden />
             </button>
+            <TrackedLink track="call_header" href={PHONE_TEL} className="hidden lg:inline-flex items-center gap-2 px-2 text-sm font-bold text-[var(--ink)] hover:text-[var(--brand)]">
+              <Phone className="h-4 w-4 text-[var(--brand)]" aria-hidden /> {PHONE_DISPLAY}
+            </TrackedLink>
             <Link
               href="/appointments"
               className="ml-2 btn btn-primary text-sm"
@@ -87,7 +99,7 @@ export default function Navbar() {
             </Link>
             <button
               type="button"
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-black/10 hover:bg-black/5 animate-pulse-soft"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-black/10 hover:bg-black/5"
               aria-label="Open menu"
               aria-haspopup="true"
               aria-controls="mobile-menu"
@@ -214,6 +226,12 @@ export default function Navbar() {
               )}
             </li>
           </ul>
+          <div className="mt-6 grid gap-2 px-1">
+            <TrackedLink track="call_mobile_menu" href={PHONE_TEL} className="btn btn-ghost btn-lg">
+              <Phone className="h-5 w-5 text-[var(--brand)]" aria-hidden /> Call {PHONE_DISPLAY}
+            </TrackedLink>
+            <Link href="/appointments" onClick={() => setMobileOpen(false)} className="btn btn-primary btn-lg">Book Confidential Appointment</Link>
+          </div>
         </nav>
       </nav>
     </header>

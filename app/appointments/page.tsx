@@ -2,22 +2,32 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Contact | Dr. Vinod Raina Clinic",
-  description: "Connect via WhatsApp or Call for appointments and queries.",
+  title: "Book Appointment – HIV Doctor & Sexologist in Delhi",
+  description:
+    "Book a confidential in-clinic (Saket, New Delhi) or online consultation with Dr. Vinod Raina. Call, WhatsApp or book online in under a minute.",
+  alternates: { canonical: "/appointments" },
+  openGraph: {
+    title: "Book Appointment – HIV Doctor & Sexologist in Delhi | Dr. Vinod Raina Clinic",
+    description:
+      "Book a confidential in-clinic (Saket, New Delhi) or online consultation with Dr. Vinod Raina. Call, WhatsApp or book online in under a minute.",
+    url: "/appointments",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function AppointmentsPage() {
   return (
     <div className="container-page section">
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Contact" }]} />
-      <h1 className="text-3xl font-semibold mb-2">Connect with Us</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">Book an Appointment with Dr. Vinod Raina</h1>
       <p className="text-foreground/80 mb-6 max-w-3xl">
         We now take appointments and queries via WhatsApp and phone only. Tap a button below to start a chat or call directly.
       </p>
       <div className="rounded-xl overflow-hidden border border-black/10 mb-8 relative h-40 sm:h-60">
         <Image
-          src="https://picsum.photos/seed/appointments-hero/1600/600"
-          alt="Contact"
+          src="/images/banner-appointments.svg"
+          alt="Book an online or in-clinic appointment with Dr. Vinod Raina"
           fill
           sizes="(max-width: 640px) 100vw, 1200px"
           className="object-cover"

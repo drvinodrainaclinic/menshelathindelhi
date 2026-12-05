@@ -1,8 +1,18 @@
 import TestimonialCard from "@/components/TestimonialCard";
 
 export const metadata = {
-  title: "Testimonials | Dr. Vinod Raina Clinic",
-  description: "What our patients say about their care experience.",
+  title: "Patient Experiences",
+  description:
+    "What patients value about confidential HIV and sexual health care at Dr. Vinod Raina Clinic, Saket, New Delhi.",
+  alternates: { canonical: "/testimonials" },
+  openGraph: {
+    title: "Patient Experiences | Dr. Vinod Raina Clinic",
+    description:
+      "What patients value about confidential HIV and sexual health care at Dr. Vinod Raina Clinic, Saket, New Delhi.",
+    url: "/testimonials",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function TestimonialsPage() {

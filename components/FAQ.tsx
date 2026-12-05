@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import { buildFaqJsonLd } from "@/lib/seo";
 
@@ -25,19 +26,30 @@ const DEFAULT_FAQS: FAQItem[] = [
   },
 ];
 
-export default function FAQ({ items = DEFAULT_FAQS }: { items?: FAQItem[] }) {
+export default function FAQ({
+  items = DEFAULT_FAQS,
+  title = "Frequently Asked Questions",
+}: {
+  items?: FAQItem[];
+  title?: string;
+}) {
   return (
-    <section className="my-16">
+    <section className="my-16" aria-labelledby="faq-title">
       <JsonLd data={buildFaqJsonLd(items)} />
-      <h2 className="text-2xl font-semibold mb-4">Frequently Asked Questions</h2>
-      <div className="divide-y divide-black/10 dark:divide-white/10 rounded-lg border border-black/10 dark:border-white/10">
+      <span className="eyebrow">FAQs</span>
+      <h2 id="faq-title" className="section-title mt-2 mb-6">{title}</h2>
+      <div className="grid gap-3">
         {items.map((it, i) => (
-          <details key={i} className="group p-4 open:bg-white/40 open:dark:bg-black/30">
-            <summary className="cursor-pointer list-none font-medium flex items-center justify-between">
-              {it.q}
-              <span className="text-sm text-foreground/60 group-open:rotate-180 transition">⌄</span>
+          <details
+            key={i}
+            className="group rounded-2xl border border-black/10 bg-white px-5 py-4 open:border-[color-mix(in_oklab,var(--brand)_35%,transparent)] open:bg-[var(--brand-contrast)] transition-colors"
+            {...(i === 0 ? { open: true } : {})}
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              <h3 className="text-base">{it.q}</h3>
+              <ChevronDown className="h-5 w-5 shrink-0 text-[var(--brand)] transition-transform group-open:rotate-180" aria-hidden />
             </summary>
-            <p className="mt-2 text-foreground/80">{it.a}</p>
+            <p className="mt-3 text-foreground/80 leading-relaxed">{it.a}</p>
           </details>
         ))}
       </div>

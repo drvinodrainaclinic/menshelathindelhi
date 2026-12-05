@@ -16,7 +16,7 @@ export const vlogPosts: VlogPost[] = [
     excerpt:
       "A quick primer on ART, monitoring, and what to expect in your first few visits.",
     youtubeId: "dQw4w9WgXcQ",
-    cover: "https://picsum.photos/seed/vlog-hiv/1200/700",
+    cover: "/images/vlog-hiv-basics.webp",
     tags: ["HIV", "ART", "Delhi"],
   },
   {
@@ -26,7 +26,7 @@ export const vlogPosts: VlogPost[] = [
     excerpt:
       "If you think you were exposed to HIV, this video explains your next steps clearly.",
     youtubeId: "oHg5SJYRHA0",
-    cover: "https://picsum.photos/seed/vlog-pep/1200/700",
+    cover: "/images/vlog-pep-guidance.webp",
     tags: ["PEP", "Urgent", "Delhi"],
   },
   {
@@ -36,7 +36,7 @@ export const vlogPosts: VlogPost[] = [
     excerpt:
       "How screening works, which tests are done, and how follow‑ups are planned—without stigma.",
     youtubeId: "3GwjfUFyY6M",
-    cover: "https://picsum.photos/seed/vlog-sti/1200/700",
+    cover: "/images/vlog-sti-testing.webp",
     tags: ["STI", "Testing", "Privacy"],
   },
 ];

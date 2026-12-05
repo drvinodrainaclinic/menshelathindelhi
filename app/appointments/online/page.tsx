@@ -1,8 +1,18 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
-  title: "Online Consultation | Contact via WhatsApp/Call",
-  description: "Connect via WhatsApp or Call for online consultations.",
+  title: "Online Sexologist & HIV Consultation (India)",
+  description:
+    "Private online video or phone consultation with Dr. Vinod Raina for HIV, PEP/PrEP, STI and sexual health problems — anywhere in India.",
+  alternates: { canonical: "/appointments/online" },
+  openGraph: {
+    title: "Online Sexologist & HIV Consultation (India) | Dr. Vinod Raina Clinic",
+    description:
+      "Private online video or phone consultation with Dr. Vinod Raina for HIV, PEP/PrEP, STI and sexual health problems — anywhere in India.",
+    url: "/appointments/online",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function OnlineAppointmentPage() {

@@ -1,8 +1,18 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
-  title: "Clinic Visit | Contact via WhatsApp/Call",
-  description: "Connect via WhatsApp or Call to plan an in‑clinic visit.",
+  title: "Clinic Visit – Saket, Near Malviya Nagar Metro",
+  description:
+    "Plan a confidential in-clinic visit to Dr. Vinod Raina Clinic, E-34 Ekta Apartment, Saket, opposite Malviya Nagar Metro, New Delhi.",
+  alternates: { canonical: "/appointments/offline" },
+  openGraph: {
+    title: "Clinic Visit – Saket, Near Malviya Nagar Metro | Dr. Vinod Raina Clinic",
+    description:
+      "Plan a confidential in-clinic visit to Dr. Vinod Raina Clinic, E-34 Ekta Apartment, Saket, opposite Malviya Nagar Metro, New Delhi.",
+    url: "/appointments/offline",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function OfflineAppointmentPage() {

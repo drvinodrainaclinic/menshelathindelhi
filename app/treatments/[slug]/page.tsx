@@ -8,6 +8,9 @@ import JsonLd from "@/components/JsonLd";
 import { TREATMENTS_CATALOG } from "@/data/treatments";
 import { getAllTreatments, getTreatmentBySlug } from "@/lib/treatment-actions";
 import { absoluteUrl, buildArticleJsonLd } from "@/lib/seo";
+import TrackedLink from "@/components/TrackedLink";
+import { BadgeCheck, Phone, ShieldCheck, Video, Clock, MessageCircle } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
 export const revalidate = 3600;
 
@@ -40,7 +43,8 @@ export async function generateMetadata({
       title: `${treatment.title} | Dr. Vinod Raina Clinic`,
       description: treatment.meta_description,
       url: absoluteUrl(canonical),
-      type: "website",
+      type: "article",
+      images: ["/og-image.jpg"],
     },
   };
 }
@@ -80,31 +84,53 @@ export default async function DynamicTreatmentPage({
         ]}
       />
 
-      <section className="hero-gradient rounded-2xl border border-black/10 dark:border-white/10 p-6 sm:p-10 mb-10">
-        <span className="badge">{treatment.category}</span>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-semibold">{treatment.title}</h1>
-        <p className="mt-3 text-foreground/80 max-w-prose">{treatment.hero_summary}</p>
+      <section className="hero-gradient rounded-3xl border border-black/5 p-6 sm:p-10 mb-10">
+        <span className="trust-pill text-[var(--brand)]">{treatment.category}</span>
+        <h1 className="mt-4 text-3xl sm:text-[2.6rem] font-extrabold leading-tight max-w-3xl">
+          {treatment.title} in Delhi
+        </h1>
+        <p className="mt-4 lead max-w-2xl">{treatment.hero_summary}</p>
         {treatment.highlights.length > 0 && (
-          <ul className="mt-4 grid gap-2 text-sm text-foreground/80">
+          <ul className="mt-5 flex flex-wrap gap-2">
             {treatment.highlights.map((h, i) => (
-              <li key={i}>• {h}</li>
+              <li key={i} className="trust-pill">
+                <BadgeCheck className="h-4 w-4 text-[var(--brand)]" aria-hidden /> {h}
+              </li>
             ))}
           </ul>
         )}
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/appointments" className="btn btn-primary">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/appointments" className="btn btn-primary btn-lg">
             Book Confidential Appointment
           </Link>
-          <Link href="/appointments/online" className="btn btn-ghost">
-            Online Consultation
-          </Link>
+          <TrackedLink track={`call_treatment_${slug}`} href={PHONE_TEL} className="btn btn-ghost btn-lg bg-white">
+            <Phone className="h-5 w-5 text-[var(--brand)]" aria-hidden /> Call {PHONE_DISPLAY}
+          </TrackedLink>
         </div>
       </section>
 
-      <article
-        className="prose prose-slate max-w-none mb-12"
-        dangerouslySetInnerHTML={{ __html: treatment.html }}
-      />
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <article
+          className="prose prose-slate max-w-none"
+          dangerouslySetInnerHTML={{ __html: treatment.html }}
+        />
+        <aside className="lg:sticky lg:top-24 h-fit rounded-3xl border border-black/10 bg-white p-6 shadow-lg shadow-teal-900/5">
+          <p className="eyebrow">Private consultation</p>
+          <p className="mt-2 text-xl font-extrabold">Talk to Dr. Vinod Raina</p>
+          <ul className="mt-4 space-y-2 text-sm text-foreground/80">
+            <li className="flex gap-2"><ShieldCheck className="h-4 w-4 mt-0.5 text-[var(--brand)]" aria-hidden />100% confidential</li>
+            <li className="flex gap-2"><Video className="h-4 w-4 mt-0.5 text-[var(--brand)]" aria-hidden />Online or in-clinic (Saket)</li>
+            <li className="flex gap-2"><Clock className="h-4 w-4 mt-0.5 text-[var(--brand)]" aria-hidden />Mon–Sat 10–7, Sun 12–3</li>
+          </ul>
+          <div className="mt-5 grid gap-2">
+            <Link href="/appointments" className="btn btn-primary">Book Appointment</Link>
+            <TrackedLink track={`whatsapp_treatment_${slug}`} href={whatsappLink(`Hello Doctor, I need help with ${treatment.title}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+              <MessageCircle className="h-4 w-4" aria-hidden /> Ask on WhatsApp
+            </TrackedLink>
+          </div>
+          <p className="mt-4 text-xs text-foreground/60">Medically reviewed by Dr. Vinod Raina.</p>
+        </aside>
+      </div>
 
       {treatment.faqs.length > 0 && <FAQ items={treatment.faqs} />}
 
@@ -116,9 +142,9 @@ export default async function DynamicTreatmentPage({
               <Link
                 key={r.slug}
                 href={`/treatments/${r.slug}`}
-                className="card hover:shadow-sm transition"
+                className="card card-link"
               >
-                <p className="font-medium">{r.title}</p>
+                <p className="font-bold">{r.title}</p>
                 <p className="text-xs text-foreground/70 mt-1 line-clamp-2">{r.hero_summary}</p>
               </Link>
             ))}

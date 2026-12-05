@@ -1,6 +1,16 @@
 export const metadata = {
-  title: "Blog | Dr. Vinod Raina Clinic",
-  description: "Insights on HIV treatment, PrEP/PEP, STI testing, and sexual wellness in Delhi.",
+  title: "HIV & Sexual Health Blog – Expert Articles",
+  description:
+    "Doctor-written guides on HIV treatment, PEP within 72 hours, PrEP, STI testing and men's sexual health from Dr. Vinod Raina Clinic, Delhi.",
+  alternates: { canonical: "/resources" },
+  openGraph: {
+    title: "HIV & Sexual Health Blog – Expert Articles | Dr. Vinod Raina Clinic",
+    description:
+      "Doctor-written guides on HIV treatment, PEP within 72 hours, PrEP, STI testing and men's sexual health from Dr. Vinod Raina Clinic, Delhi.",
+    url: "/resources",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 import Link from "next/link";

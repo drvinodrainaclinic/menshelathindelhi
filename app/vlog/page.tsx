@@ -4,8 +4,18 @@ import { vlogPosts } from "@/data/vlog";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
-  title: "Vlog | Dr. Vinod Raina Clinic",
-  description: "Video guides on HIV care, PrEP/PEP, STI testing, and sexual wellness in Delhi.",
+  title: "Video Guides on HIV & Sexual Health",
+  description:
+    "Short video guides on HIV care, PEP/PrEP, STI testing and sexual wellness from Dr. Vinod Raina Clinic, Delhi.",
+  alternates: { canonical: "/vlog" },
+  openGraph: {
+    title: "Video Guides on HIV & Sexual Health | Dr. Vinod Raina Clinic",
+    description:
+      "Short video guides on HIV care, PEP/PrEP, STI testing and sexual wellness from Dr. Vinod Raina Clinic, Delhi.",
+    url: "/vlog",
+    type: "website",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function VlogIndexPage() {

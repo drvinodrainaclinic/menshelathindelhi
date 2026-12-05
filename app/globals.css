@@ -2,28 +2,32 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  /* Brand palette */
-  --brand: #dc2626; /* red-600 */
-  --brand-dark: #b91c1c; /* red-700 */
-  --brand-contrast: #fff8f7;
+  --foreground: #0b2239; /* deep ink — softer than pure black, high contrast */
+  /* Brand palette: medical teal (trust, calm, discretion) */
+  --brand: #0f766e; /* teal-700 */
+  --brand-dark: #115e59; /* teal-800 */
+  --brand-500: #14b8a6;
+  --brand-contrast: #f0fdfa;
+  --ink: #0b2239;
 
   /* Complementary palette */
-  --accent: #6d28d9; /* violet-700 */
-  --accent-500: #8b5cf6; /* violet-500 */
-  --sun: #f59e0b; /* amber-500 */
-  --mint: #10b981; /* emerald-500 */
+  --accent: #f59e0b; /* amber — highlights */
+  --accent-500: #fbbf24;
+  --urgent: #e11d48; /* rose — urgent / PEP */
+  --sun: #f59e0b;
+  --mint: #10b981;
+  --whatsapp: #25d366;
 
   /* Surfaces */
-  --muted: #f8fafc; /* slate-50 */
-  --muted-2: #eef2f7; /* light slate tint */
+  --muted: #f8fafc;
+  --muted-2: #eef2f7;
   --card: #ffffff;
   --glass: color-mix(in oklab, var(--foreground) 6%, transparent);
 
   /* Gradients */
-  --grad-start: #fef3c7; /* amber-100 */
-  --grad-mid: #e9d5ff; /* violet-200 */
-  --grad-end: #fee2e2; /* rose-200 */
+  --grad-start: #f0fdfa;
+  --grad-mid: #ecfeff;
+  --grad-end: #f8fafc;
 }
 
 /* Dark mode disabled: no overrides applied */
@@ -36,6 +40,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Custom component classes live in a layer so Tailwind utilities (hidden, px-*, etc.) can override them. */
+@layer components {
 /* Simple animation utilities */
 @keyframes fade-in {
   from { opacity: 0 }
@@ -96,16 +102,23 @@ body {
 
 /* Gradient hero background */
 .hero-gradient {
-  background: radial-gradient(1200px 500px at 80% -20%, color-mix(in oklab, var(--brand) 25%, transparent), transparent 60%),
-              radial-gradient(800px 400px at -20% 0%, color-mix(in oklab, var(--accent-500) 35%, transparent), transparent 60%),
+  background: radial-gradient(900px 420px at 90% -10%, color-mix(in oklab, var(--brand-500) 22%, transparent), transparent 60%),
+              radial-gradient(700px 360px at -10% 0%, color-mix(in oklab, var(--accent-500) 18%, transparent), transparent 60%),
               linear-gradient(180deg, var(--grad-start), var(--grad-mid), var(--grad-end));
 }
 
 /* Typography tweaks for long-form content */
-.prose h2 { font-weight: 800; margin-top: 2.25rem; scroll-margin-top: 6rem; }
-.prose h3 { font-weight: 700; margin-top: 1.5rem; scroll-margin-top: 6rem; }
+.prose h2 { font-weight: 800; font-size: 1.6rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: .75rem; scroll-margin-top: 6rem; color: var(--ink); }
+.prose h3 { font-weight: 700; font-size: 1.25rem; margin-top: 1.75rem; margin-bottom: .5rem; scroll-margin-top: 6rem; color: var(--ink); }
 .prose p { line-height: 1.8; }
-.prose ul, .prose ol { margin-top: .75rem; }
+.prose p { margin-top: .9rem; color: color-mix(in oklab, var(--foreground) 85%, transparent); }
+.prose ul, .prose ol { margin-top: .75rem; padding-left: 1.25rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin-top: .4rem; line-height: 1.7; }
+.prose li::marker { color: var(--brand); }
+.prose a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { color: var(--ink); }
 
 /* Section treatments */
 .section-tinted { background: color-mix(in oklab, var(--muted) 80%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent); border-radius: 1rem; padding: 2rem; }
@@ -117,3 +130,28 @@ html { scroll-behavior: smooth; }
 .link-underline { position: relative; }
 .link-underline::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
 .link-underline:hover::after { transform: scaleX(1); }
+
+/* ---------- 2026 refresh: conversion-focused utilities ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { letter-spacing: -0.02em; color: var(--ink); }
+.btn-lg { padding: .875rem 1.5rem; font-size: 1rem; }
+.btn-whatsapp { background: var(--whatsapp); color: #06301b; box-shadow: 0 6px 16px color-mix(in oklab, var(--whatsapp) 35%, transparent); }
+.btn-whatsapp:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.btn-urgent { background: var(--urgent); color: #fff; }
+.btn-urgent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-white { background: #fff; color: var(--brand-dark); }
+.btn-white:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgb(0 0 0 / .15); }
+.eyebrow { display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.section-title { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); font-weight: 800; line-height: 1.15; }
+.lead { font-size: 1.0625rem; line-height: 1.75; color: color-mix(in oklab, var(--foreground) 78%, transparent); }
+.icon-tile { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: .9rem; background: var(--brand-contrast); color: var(--brand); border: 1px solid color-mix(in oklab, var(--brand) 18%, transparent); }
+.trust-pill { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .85rem; border-radius: 999px; background: #fff; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); font-size: .85rem; font-weight: 600; }
+.surface-dark { background: linear-gradient(135deg, #0b2239, #0f766e); color: #fff; }
+.surface-dark h2, .surface-dark h3 { color: #fff; }
+.card-link { display: block; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.card-link:hover { border-color: color-mix(in oklab, var(--brand) 40%, transparent); }
+/* keep floating widgets clear of the mobile call bar */
+@media (max-width: 767px) { body { padding-bottom: 4.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+}

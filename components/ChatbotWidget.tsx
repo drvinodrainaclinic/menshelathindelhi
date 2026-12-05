@@ -45,14 +45,14 @@ export default function ChatbotWidget() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed z-[55] bottom-5 right-5 rounded-full bg-[var(--brand)] text-white w-14 h-14 shadow-lg hover:bg-[var(--brand-dark)]"
+        className="fixed z-[55] bottom-20 md:bottom-5 right-4 md:right-5 rounded-full bg-[var(--brand)] text-white w-14 h-14 shadow-lg hover:bg-[var(--brand-dark)]"
         aria-label="Open chatbot"
       >
         💬
       </button>
 
       {open && (
-        <div className="fixed z-[60] bottom-24 right-5 w-[min(360px,92vw)] rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 shadow-xl overflow-hidden">
+        <div className="fixed z-[60] bottom-36 md:bottom-24 right-4 md:right-5 w-[min(360px,92vw)] rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 shadow-xl overflow-hidden">
           <div className="px-4 py-3 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
             <div className="font-medium">AI Assistant</div>
             <button onClick={() => setOpen(false)} className="text-sm rounded-md border px-2 py-1 hover:bg-black/5 dark:hover:bg-white/10">Close</button>
