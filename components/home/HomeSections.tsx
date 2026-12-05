@@ -104,7 +104,7 @@ export function PopularTreatments() {
 /* ---------------- Why choose us ---------------- */
 const WHY = [
   { icon: Lock, title: "Total confidentiality", desc: "One-to-one private consultation. Your details and records stay confidential." },
-  { icon: Award, title: "Experienced & awarded", desc: "20+ years in HIV medicine and sexual health; Seva Ratna Award 2012." },
+  { icon: Award, title: "Experienced & awarded", desc: "25+ years in HIV medicine and sexual health; Seva Ratna Award 2012." },
   { icon: ClipboardList, title: "Evidence-based care", desc: "Guideline-aligned treatment — no miracle claims, just proven medicine." },
   { icon: Video, title: "Online across India", desc: "Video or phone consultation with discreet guidance on medicines." },
   { icon: UserRound, title: "Continuity of care", desc: "Your history and plan are tracked at every review — no repeating your story." },

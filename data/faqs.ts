@@ -3,7 +3,7 @@ import type { FAQItem } from "@/components/FAQ";
 export const HOME_FAQS: FAQItem[] = [
   {
     q: "Who is the best HIV specialist and sexologist in South Delhi?",
-    a: "Dr. Vinod Raina has 20+ years of experience in HIV medicine and men's sexual health and received the Dr. B.R. Ambedkar Seva Ratna Award (2012) as Best Sexologist in Delhi. His clinic is in Saket, opposite Malviya Nagar Metro Station.",
+    a: "Dr. Vinod Raina has 25+ years of experience in HIV medicine and men's sexual health and received the Dr. B.R. Ambedkar Seva Ratna Award (2012) as Best Sexologist in Delhi. His clinic is in Saket, opposite Malviya Nagar Metro Station.",
   },
   {
     q: "Is my consultation completely confidential?",

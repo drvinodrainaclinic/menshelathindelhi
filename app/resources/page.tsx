@@ -16,7 +16,8 @@ export const metadata = {
 import Link from "next/link";
 import Image from "next/image";
 import { blogPosts } from "@/data/blog";
-import { vlogPosts } from "@/data/vlog";
+import VideoSection from "@/components/video/VideoSection";
+import { VIDEOS } from "@/data/youtube";
 import { getAllPosts } from "@/lib/actions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -44,24 +45,10 @@ export default async function BlogIndexPage() {
         ))}
       </div>
 
-      <div className="mt-10 flex items-end justify-between">
-        <h2 className="text-xl font-semibold">Latest Videos</h2>
-        <Link href="/vlog" className="text-sm link-underline">View all</Link>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-3 mt-4">
-        {vlogPosts.slice(0, 3).map((v) => (
-          <article key={v.slug} className="card">
-            <Link href={`/vlog/${v.slug}`} className="block link-underline">
-              <div className="relative h-40 w-full rounded-md overflow-hidden border border-black/10 mb-3">
-                <Image src={v.cover} alt={v.title} fill className="object-cover" />
-              </div>
-              <h3 className="text-base font-semibold">{v.title}</h3>
-              <p className="text-sm text-foreground/70 mt-1">{v.excerpt}</p>
-              <p className="text-xs text-foreground/50 mt-2">{new Date(v.date).toLocaleDateString()}</p>
-            </Link>
-          </article>
-        ))}
-      </div>
+      <VideoSection
+        title="Latest videos from Dr. Raina"
+        videos={[...VIDEOS].sort((x, y) => y.date.localeCompare(x.date)).slice(0, 6)}
+      />
     </div>
   );
 }

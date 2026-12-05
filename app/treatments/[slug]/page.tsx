@@ -9,6 +9,8 @@ import { TREATMENTS_CATALOG } from "@/data/treatments";
 import { getAllTreatments, getTreatmentBySlug } from "@/lib/treatment-actions";
 import { absoluteUrl, buildArticleJsonLd } from "@/lib/seo";
 import TrackedLink from "@/components/TrackedLink";
+import VideoSection from "@/components/video/VideoSection";
+import { videosForTreatment } from "@/data/youtube";
 import { BadgeCheck, Phone, ShieldCheck, Video, Clock, MessageCircle } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
@@ -131,6 +133,12 @@ export default async function DynamicTreatmentPage({
           <p className="mt-4 text-xs text-foreground/60">Medically reviewed by Dr. Vinod Raina.</p>
         </aside>
       </div>
+
+      <VideoSection
+        eyebrow="Video guide"
+        title={`Watch Dr. Raina explain ${treatment.title.replace(/ (Treatment|Support|Care)$/i, "")}`}
+        videos={videosForTreatment(treatment.slug, 3)}
+      />
 
       {treatment.faqs.length > 0 && <FAQ items={treatment.faqs} />}
 

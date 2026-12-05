@@ -145,7 +145,7 @@ export default function SexualTreatmentPage() {
         <h3>About the Doctor</h3>
         <p>
           SAFE HANDS MD Dr. Vinod Raina is an HIV specialist who is a well‑known face in this field. He is
-          practicing from past 20 years and has treated thousands of people. He is top most HIV Doctors in
+          practicing from past 25 years and has treated thousands of people. He is top most HIV Doctors in
           Delhi, NCR. HIV is a virus which if not eradicated before time can lead to the development of HIV
           positive and then this viral load remains in body for life. Like other viral infections, HIV virus
           also enters the body and attacks the immune cells thus resulting in the collapse of immune system.

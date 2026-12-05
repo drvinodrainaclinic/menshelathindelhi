@@ -5,7 +5,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
 const TRUST = [
-  { icon: Award, label: "20+ years experience" },
+  { icon: Award, label: "25+ years experience" },
   { icon: ShieldCheck, label: "100% confidential" },
   { icon: Video, label: "Online & in-clinic" },
   { icon: Clock, label: "Open 7 days" },

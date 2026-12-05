@@ -28,4 +28,6 @@
 - [In-Clinic Visit](/appointments/offline): Visit the Saket, New Delhi clinic.
 - [FAQs](/faqs): Answers on confidentiality, PEP/PrEP, and appointments.
 - [Resources & Blog](/resources): Educational articles on HIV, sexual health, and prevention.
+- [Doctor Videos](/vlog): 90+ Hindi videos by Dr. Vinod Raina on HIV, PEP, STIs, ED, PE and men's health (YouTube: https://www.youtube.com/@drvinodbhartiraina).
+- [Patient Stories](/testimonials): Real patients share their treatment experience on video.
 - [About Dr. Vinod Raina](/about): Clinic philosophy, awards, and clinical standards.

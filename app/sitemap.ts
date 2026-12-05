@@ -4,6 +4,7 @@ import { getAllPosts } from "@/lib/actions";
 import { getProgrammaticPages } from "@/lib/growth-actions";
 import { getAllTreatments } from "@/lib/treatment-actions";
 import { SITE_URL } from "@/lib/seo";
+import { VIDEOS, ytThumb } from "@/data/youtube";
 
 export const revalidate = 3600;
 
@@ -21,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/doctors", priority: 0.8, changeFrequency: "monthly" },
     { path: "/faqs", priority: 0.8, changeFrequency: "weekly" },
     { path: "/resources", priority: 0.85, changeFrequency: "daily" },
-    { path: "/vlog", priority: 0.75, changeFrequency: "weekly" },
+    { path: "/vlog", priority: 0.85, changeFrequency: "weekly" },
     { path: "/testimonials", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.75, changeFrequency: "monthly" },
     { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
@@ -83,6 +84,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: p.updated_at ? new Date(p.updated_at) : now,
       changeFrequency: "monthly",
       priority: 0.75,
+    });
+  }
+
+  // Video watch pages (/vlog/[slug]) with video sitemap data for Google Video search
+  for (const v of VIDEOS) {
+    entries.push({
+      url: `${SITE_URL}/vlog/${v.slug}`,
+      lastModified: new Date(v.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      videos: [
+        {
+          title: v.title,
+          thumbnail_loc: ytThumb(v.id, "hq"),
+          description: v.summary,
+          player_loc: `https://www.youtube.com/embed/${v.id}`,
+          duration: v.seconds,
+          publication_date: `${v.date}T00:00:00+05:30`,
+        },
+      ],
     });
   }
 

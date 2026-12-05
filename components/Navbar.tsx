@@ -44,7 +44,8 @@ const MOBILE_GROUPS: { id: string; label: string; links: MobileLink[] }[] = [
     label: "Resources",
     links: [
       { href: "/resources", label: "Health Blog", strong: true },
-      { href: "/vlog", label: "Video Guides" },
+      { href: "/vlog", label: "Doctor Videos (90+)" },
+      { href: "/testimonials", label: "Patient Stories" },
       { href: "/faqs", label: "FAQs" },
     ],
   },

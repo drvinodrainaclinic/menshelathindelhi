@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Clock, Award } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Award, Youtube } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 
 const TREATMENT_LINKS = [
@@ -20,6 +20,8 @@ const CLINIC_LINKS = [
   ["/services", "Services"],
   ["/treatments", "All Treatments"],
   ["/resources", "Health Blog"],
+  ["/vlog", "Doctor Videos"],
+  ["/testimonials", "Patient Stories"],
   ["/faqs", "FAQs"],
   ["/contact", "Contact & Directions"],
   ["/appointments", "Book Appointment"],
@@ -40,6 +42,14 @@ export default async function Footer() {
           <p className="mt-3 leading-relaxed">
             Confidential HIV treatment, PEP/PrEP, STI testing and men&apos;s sexual health care in Saket, New Delhi — in clinic and online across India.
           </p>
+          <a
+            href="https://www.youtube.com/@drvinodbhartiraina?sub_confirmation=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+          >
+            <Youtube className="h-4 w-4" aria-hidden /> Watch 90+ videos on YouTube
+          </a>
           <ul className="mt-5 space-y-2">
             <li className="flex gap-2"><Award className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" aria-hidden />Dr. B.R. Ambedkar Seva Ratna Award 2012 — Best Sexologist Doctor in Delhi</li>
             <li className="flex gap-2"><Award className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" aria-hidden />Best Sexologist in Delhi 2012 — Prime Time Research Media</li>

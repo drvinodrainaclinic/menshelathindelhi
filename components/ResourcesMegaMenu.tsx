@@ -13,7 +13,7 @@ export default function ResourcesMegaMenu() {
           </li>
           <li>
             <Link href="/vlog" className="block rounded-md px-3 py-2 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
-              Vlog
+              Doctor Videos (90+)
             </Link>
           </li>
         </ul>

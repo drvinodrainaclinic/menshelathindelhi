@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Award, BadgeCheck, ArrowRight } from "lucide-react";
 
 const POINTS = [
-  "20+ years treating HIV, STIs and male sexual health problems",
+  "25+ years treating HIV, STIs and male sexual health problems",
   "Thousands of patients across Delhi NCR and online across India",
   "Evidence-based, guideline-aligned treatment — no false promises",
   "Strict privacy: no judgement, discreet records",
