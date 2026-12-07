@@ -87,7 +87,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Video watch pages (/vlog/[slug]) with video sitemap data for Google Video search
+  // Video watch pages (/vlog/[slug]) with video sitemap data for Google Video search.
+  // Next.js does not XML-escape video fields, so "&" etc. must be escaped here or the
+  // whole sitemap becomes invalid XML ("Parsing error" in Search Console).
+  const xml = (v: string) =>
+    v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   for (const v of VIDEOS) {
     entries.push({
       url: `${SITE_URL}/vlog/${v.slug}`,
@@ -96,9 +100,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
       videos: [
         {
-          title: v.title,
+          title: xml(v.title),
           thumbnail_loc: ytThumb(v.id, "hq"),
-          description: v.summary,
+          description: xml(v.summary),
           player_loc: `https://www.youtube.com/embed/${v.id}`,
           duration: v.seconds,
           publication_date: `${v.date}T00:00:00+05:30`,
