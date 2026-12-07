@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { askClaudeChat, type ChatTurn } from "@/lib/claude";
+import { askClaudeChat, isClaudeConfigured, type ChatTurn } from "@/lib/claude";
 import { buildChatSystemPrompt, fallbackReply } from "@/lib/chat-assistant";
 import { getSettings } from "@/lib/settings";
 
@@ -59,7 +59,10 @@ export async function POST(req: Request) {
 
   if (!res.usedClaude || !res.text) {
     if (res.error) console.warn("[chatbot]", res.error);
-    return NextResponse.json({ answer: fallbackReply(messages[messages.length - 1].content, settings), ai: false });
+    // reason helps diagnose setup without exposing details:
+    // "no_key" = ANTHROPIC_API_KEY missing on the server; "api_error" = key present but the API call failed (see Vercel logs).
+    const reason = !isClaudeConfigured() ? "no_key" : "api_error";
+    return NextResponse.json({ answer: fallbackReply(messages[messages.length - 1].content, settings), ai: false, reason });
   }
   return NextResponse.json({ answer: res.text, ai: true });
 }
