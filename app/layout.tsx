@@ -43,6 +43,10 @@ export const metadata: Metadata = {
   applicationName: CLINIC_NAME,
   category: "health",
   formatDetection: { telephone: true, address: true, email: true },
+  // Google Search Console ownership verification
+  verification: {
+    google: "ThXwJwsypeFACsmqii6_3f1E4Onff8sgTE6K2BwGOtE",
+  },
   openGraph: {
     title: "Dr. Vinod Raina Clinic | HIV Treatment & Sexual Health in Delhi",
     description:
