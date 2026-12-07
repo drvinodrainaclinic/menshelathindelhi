@@ -6,6 +6,7 @@ import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
 import { LocationSection, PopularTreatments, WhyChooseUs } from "@/components/home/HomeSections";
 import { CITY_PAGES, DELHI_AREAS } from "@/data/areas";
+import { DISTRICT_PAGES } from "@/data/districts";
 import { QUESTIONS } from "@/data/questions";
 import { getSettings } from "@/lib/settings";
 
@@ -72,6 +73,17 @@ export default async function SexologistNearMe() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-[15px]">
+          Detailed routes, localities and pincodes for every district:{" "}
+          {DISTRICT_PAGES.map((d, i) => (
+            <span key={d.slug}>
+              <Link href={`/sexologist-in-${d.slug}`} className="font-semibold text-[var(--brand)] hover:underline">{d.name}</Link>
+              {i < DISTRICT_PAGES.length - 1 ? " · " : ""}
+            </span>
+          ))}
+          {" · "}
+          <Link href="/areas-we-serve" className="font-semibold text-[var(--brand)] hover:underline">Find your pincode</Link>
+        </p>
         <h3 className="mt-8 text-lg font-bold">Coming from outside Delhi?</h3>
         <ul className="mt-3 flex flex-wrap gap-2">
           {CITY_PAGES.map((c) => (

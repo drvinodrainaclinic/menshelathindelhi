@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 import { VIDEOS, ytThumb } from "@/data/youtube";
 import { QUESTIONS } from "@/data/questions";
 import { CITY_PAGES } from "@/data/areas";
+import { DISTRICT_PAGES } from "@/data/districts";
 
 export const revalidate = 3600;
 
@@ -31,6 +32,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/sawal-jawab", priority: 0.85, changeFrequency: "weekly" },
     ...QUESTIONS.map((q) => ({ path: `/sawal-jawab/${q.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
     ...CITY_PAGES.map((c) => ({ path: `/sexologist-in-${c.slug}`, priority: 0.85, changeFrequency: "monthly" as const })),
+    { path: "/areas-we-serve", priority: 0.85, changeFrequency: "monthly" },
+    ...DISTRICT_PAGES.map((d) => ({ path: `/sexologist-in-${d.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
     { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
     { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
   ];

@@ -31,6 +31,7 @@ const CLINIC_LINKS = [
   ["/vlog", "Doctor Videos"],
   ["/sawal-jawab", "Sawal-Jawab (Q&A)"],
   ["/sexologist-near-me", "Sexologist Near Me"],
+  ["/areas-we-serve", "Areas We Serve"],
   ["/testimonials", "Patient Stories"],
   ["/faqs", "FAQs"],
   ["/contact", "Contact & Directions"],
@@ -116,7 +117,7 @@ export default async function Footer() {
             </span>
           ))}
           {" · "}
-          <Link href="/sexologist-near-me" className="hover:text-white">All Delhi areas</Link>
+          <Link href="/areas-we-serve" className="hover:text-white">All Delhi districts &amp; pincodes</Link>
         </nav>
         <p className="container-page pb-6 text-[11px] leading-relaxed text-white/45">
           Medical disclaimer: Information on this website is for general education and does not replace a personal consultation with a qualified doctor.

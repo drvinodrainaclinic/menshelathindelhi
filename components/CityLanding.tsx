@@ -5,15 +5,18 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
 import { PopularTreatments } from "@/components/home/HomeSections";
+import AreaList from "@/components/areas/AreaList";
+import { getPincodeGroup } from "@/data/pincodes";
 import { CITY_PAGES, type CityPage } from "@/data/areas";
 import { ADDRESS_SHORT, HOURS_SHORT, MAPS_LINK } from "@/lib/contact";
 
 /** Landing page for patients travelling from an NCR city to the Saket clinic. */
 export default function CityLanding({ c }: { c: CityPage }) {
   const others = CITY_PAGES.filter((x) => x.slug !== c.slug);
+  const group = getPincodeGroup(c.slug);
   return (
     <div className="container-page section">
-      <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/sexologist-near-me", label: "Sexologist near me" }, { label: c.city }]} />
+      <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/areas-we-serve", label: "Areas we serve" }, { label: c.city }]} />
 
       <header className="hero-gradient rounded-3xl border border-black/5 p-6 sm:p-10 mb-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
@@ -69,6 +72,8 @@ export default function CityLanding({ c }: { c: CityPage }) {
         </div>
       </section>
 
+      {group && <AreaList group={group} title={`Areas we serve in ${c.city}`} />}
+
       <PopularTreatments />
 
       <FAQ items={c.faqs} title={`FAQs for patients from ${c.city}`} />
@@ -79,7 +84,7 @@ export default function CityLanding({ c }: { c: CityPage }) {
           {others.map((o) => (
             <li key={o.slug}><Link href={`/sexologist-in-${o.slug}`} className="trust-pill hover:text-[var(--brand)]">{o.city}</Link></li>
           ))}
-          <li><Link href="/sexologist-near-me" className="trust-pill hover:text-[var(--brand)]">Delhi areas</Link></li>
+          <li><Link href="/areas-we-serve" className="trust-pill hover:text-[var(--brand)]">All Delhi districts &amp; pincodes</Link></li>
         </ul>
       </section>
 

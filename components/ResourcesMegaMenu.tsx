@@ -22,6 +22,11 @@ export default function ResourcesMegaMenu() {
             </Link>
           </li>
           <li>
+            <Link href="/areas-we-serve" className="block rounded-md px-3 py-2 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
+              Areas we serve (Delhi NCR)
+            </Link>
+          </li>
+          <li>
             <Link href="/vlog" className="block rounded-md px-3 py-2 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
               Doctor Videos (90+)
             </Link>
