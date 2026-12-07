@@ -98,6 +98,19 @@ export default async function RootLayout({
     <html lang="en-IN">
       <head>
         <JsonLd data={buildClinicJsonLd(settings)} />
+        {/* Google Tag Manager (GTM-5K8T3M2N). The 'gtm.start' push is required for GTM's
+            Page View / Initialization triggers to fire. */}
+        <Script id="gtm-init" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        `}</Script>
+        <Script
+          id="gtm-script"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5K8T3M2N"
+          strategy="afterInteractive"
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-17581315055"
           strategy="afterInteractive"
@@ -129,6 +142,15 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5K8T3M2N"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
         <Navbar />
         <main id="main" className="min-h-[calc(100vh-64px)]">{children}</main>
