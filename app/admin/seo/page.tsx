@@ -5,7 +5,7 @@ import { getAllPosts, getAppointmentsAction } from "@/lib/actions";
 import { getProgrammaticPages } from "@/lib/growth-actions";
 import { isClaudeConfigured } from "@/lib/claude";
 import { blogPosts as fallbackPosts } from "@/data/blog";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, INDEXNOW_KEY } from "@/lib/seo";
 import SeoAutomationClient from "@/components/SeoAutomationClient";
 
 export const metadata = {
@@ -36,7 +36,7 @@ export default async function AdminSeoPage() {
     .slice(0, 6);
 
   const claudeConfigured = isClaudeConfigured();
-  const indexNowConfigured = Boolean(process.env.INDEXNOW_KEY?.trim());
+  const indexNowConfigured = Boolean(INDEXNOW_KEY);
 
   return (
     <div className="space-y-6">

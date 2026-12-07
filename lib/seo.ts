@@ -189,8 +189,14 @@ export type IndexNowResult = {
  * Notify IndexNow-compatible search engines (Bing, Yandex, ChatGPT Search)
  * and return detailed status for the admin SEO dashboard.
  */
+/**
+ * IndexNow key. Not a secret — it is published at /<key>.txt so search engines can verify ownership.
+ * INDEXNOW_KEY in Vercel overrides it (then also add public/<key>.txt for that key).
+ */
+export const INDEXNOW_KEY = process.env.INDEXNOW_KEY?.trim() || "a403ac076c7962fbbd31198a09dbc223";
+
 export async function pingIndexNowDetailed(paths: string[]): Promise<IndexNowResult> {
-  const key = process.env.INDEXNOW_KEY?.trim();
+  const key = INDEXNOW_KEY;
   const uniquePaths = Array.from(new Set(paths)).filter(Boolean);
 
   if (!key) {

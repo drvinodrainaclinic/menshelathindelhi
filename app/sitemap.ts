@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { getAllPosts } from "@/lib/actions";
-import { getProgrammaticPages } from "@/lib/growth-actions";
 import { getAllTreatments } from "@/lib/treatment-actions";
 import { SITE_URL } from "@/lib/seo";
 import { VIDEOS, ytThumb } from "@/data/youtube";
@@ -84,17 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Include programmatic local SEO pages (/care/[slug])
-  const progPages = await getProgrammaticPages().catch(() => []);
-  for (const p of progPages) {
-    if (!p.slug) continue;
-    entries.push({
-      url: `${SITE_URL}/care/${p.slug}`,
-      lastModified: p.updated_at ? new Date(p.updated_at) : now,
-      changeFrequency: "monthly",
-      priority: 0.75,
-    });
-  }
+  // Auto-generated /care/[slug] pages are noindex (near-duplicate doorway pages) — not listed here.
 
   // Video watch pages (/vlog/[slug]) with video sitemap data for Google Video search.
   // Next.js does not XML-escape video fields, so "&" etc. must be escaped here or the

@@ -374,28 +374,13 @@ export async function triggerIndexNowAction(
     return { ok: res.ok, message: res.message, timestamp };
   }
 
-  const corePaths = [
-    "/",
-    "/sexual-treatment-in-delhi",
-    "/services",
-    "/appointments",
-    "/treatments/hiv-treatment",
-    "/treatments/prep-pep",
-    "/treatments/sti-testing",
-    "/treatments/erectile-dysfunction",
-    "/treatments/premature-ejaculation",
-    "/treatments/low-libido",
-    "/treatments/performance-anxiety",
-    "/resources",
-    "/faqs",
-    "/about",
-    "/contact",
-    "/sitemap.xml",
-  ];
-
-  const dbPosts = await getAllPosts().catch(() => []);
-  const postPaths = dbPosts.map((p) => `/resources/${p.slug}`);
-  const res = await pingIndexNowDetailed([...corePaths, ...postPaths]);
+  // Submit every URL in the sitemap (except thin auto-generated /care/ location pages).
+  const { default: buildSitemap } = await import("@/app/sitemap");
+  const entries = await buildSitemap();
+  const allPaths = entries
+    .map((e) => e.url.replace(/^https?:\/\/[^/]+/, "") || "/")
+    .filter((p) => !p.startsWith("/care/"));
+  const res = await pingIndexNowDetailed([...allPaths, "/sitemap.xml"]);
 
   revalidatePath("/sitemap.xml");
   return { ok: res.ok, message: res.message, timestamp };

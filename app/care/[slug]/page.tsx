@@ -24,6 +24,10 @@ export async function generateMetadata({
     description: page.meta_description,
     keywords: [page.keyword, `${page.service} Delhi`, `${page.location} clinic`, "Dr. Vinod Raina"],
     alternates: { canonical },
+    // Auto-generated treatment × location pages are near-duplicates of each other, which Google
+    // treats as doorway pages. Keep them reachable for visitors but out of the index; the
+    // in-depth /treatments/* and /sexologist-in-* pages are the ones meant to rank.
+    robots: { index: false, follow: true },
     openGraph: {
       title: page.title,
       description: page.meta_description,
