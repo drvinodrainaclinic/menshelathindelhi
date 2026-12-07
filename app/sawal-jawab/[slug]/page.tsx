@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ShieldCheck, ArrowRight, Phone, MessageCircle } from "lucide-react";
+import DoctorAvatar from "@/components/DoctorAvatar";
+import { ArrowRight, Phone, MessageCircle } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
@@ -67,7 +68,7 @@ export default async function QuestionPageView({ params }: { params: Promise<{ s
           <span className="trust-pill text-[var(--brand)]">{q.topic}</span>
           <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight">{q.question}</h1>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground/70">
-            <ShieldCheck className="h-4 w-4 text-[var(--brand)]" aria-hidden />
+            <DoctorAvatar size={32} />
             Medically reviewed by{" "}
             <Link href="/doctors" className="font-semibold text-[var(--ink)] hover:underline underline-offset-4">Dr. Vinod Raina</Link>
             <span>· {reviewed}</span>

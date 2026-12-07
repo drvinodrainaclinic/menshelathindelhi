@@ -12,6 +12,7 @@ import TrackedLink from "@/components/TrackedLink";
 import VideoSection from "@/components/video/VideoSection";
 import { videosForTreatment } from "@/data/youtube";
 import { questionsForTreatment } from "@/data/questions";
+import DoctorAvatar from "@/components/DoctorAvatar";
 import { BadgeCheck, Phone, ShieldCheck, Video, Clock, MessageCircle } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
@@ -117,7 +118,7 @@ export default async function DynamicTreatmentPage({
           </ul>
         )}
         <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground/70">
-          <ShieldCheck className="h-4 w-4 text-[var(--brand)]" aria-hidden />
+          <DoctorAvatar size={32} />
           <span>
             Medically reviewed by{" "}
             <Link href="/doctors" className="font-semibold text-[var(--ink)] underline-offset-4 hover:underline">

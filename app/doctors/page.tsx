@@ -31,7 +31,7 @@ const physicianJsonLd = {
   "@id": `${SITE_URL}/#doctor`,
   name: "Dr. Vinod Raina",
   url: absoluteUrl("/doctors"),
-  image: absoluteUrl("/images/doctor-illustration.svg"),
+  image: absoluteUrl("/images/dr-vinod-raina.jpg"),
   medicalSpecialty: ["InfectiousDisease", "Urologic"],
   award: [
     "Dr. B.R. Ambedkar Seva Ratna Award (2012) - Best Sexologist Doctor in Delhi",
@@ -63,8 +63,8 @@ export default function DoctorsPage() {
       <JsonLd data={physicianJsonLd} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Our Doctor" }]} />
       <section className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div className="overflow-hidden rounded-3xl border border-black/5 max-w-md">
-          <Image src="/images/doctor-illustration.svg" alt="Dr. Vinod Raina, HIV specialist and sexologist in Saket, New Delhi" width={800} height={900} priority className="h-auto w-full" />
+        <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-xl shadow-teal-900/10 max-w-md">
+          <Image src="/images/dr-vinod-raina-portrait.webp" alt="Dr. Vinod Raina, HIV specialist and sexologist in Saket, New Delhi" width={720} height={900} sizes="(max-width: 1024px) 90vw, 28rem" priority className="h-auto w-full" />
         </div>
         <div>
           <span className="eyebrow">Lead physician</span>

@@ -90,7 +90,7 @@ export function buildClinicJsonLd(settings: SiteSettings, pageUrl = SITE_URL) {
       "@type": "Physician",
       "@id": `${SITE_URL}/#doctor`,
       name: DOCTOR_NAME,
-      image: absoluteUrl("/images/doctor-illustration.svg"),
+      image: absoluteUrl("/images/dr-vinod-raina.jpg"),
       url: absoluteUrl("/about"),
       telephone: settings.phone,
       medicalSpecialty: ["InfectiousDisease", "Urologic"],

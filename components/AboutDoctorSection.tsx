@@ -15,12 +15,13 @@ export default function AboutDoctorSection() {
     <section className="section" aria-labelledby="doctor-title">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div className="relative mx-auto w-full max-w-md">
-          <div className="overflow-hidden rounded-3xl border border-black/5 shadow-xl shadow-teal-900/10">
+          <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-xl shadow-teal-900/10">
             <Image
-              src="/images/doctor-illustration.svg"
+              src="/images/dr-vinod-raina-portrait.webp"
               alt="Dr. Vinod Raina, HIV specialist and sexologist in Saket, New Delhi"
-              width={800}
+              width={720}
               height={900}
+              sizes="(max-width: 1024px) 90vw, 28rem"
               className="h-auto w-full"
             />
           </div>

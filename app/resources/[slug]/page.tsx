@@ -2,6 +2,7 @@ import { blogPosts } from "@/data/blog";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
+import DoctorAvatar from "@/components/DoctorAvatar";
 import { getPostBySlug } from "@/lib/actions";
 import { absoluteUrl, buildArticleJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -69,8 +70,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <JsonLd data={articleSchema} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Blog" }, { label: post.title }]} />
       <h1 className="text-3xl font-semibold mb-2">{post.title}</h1>
-      <p className="text-sm text-foreground/70 mb-4">
-        Medically reviewed by <strong>Dr. Vinod Raina</strong> · {new Date(post.date).toLocaleDateString("en-IN")}
+      <p className="flex flex-wrap items-center gap-2 text-sm text-foreground/70 mb-4">
+        <DoctorAvatar size={32} /> Medically reviewed by <strong>Dr. Vinod Raina</strong> · {new Date(post.date).toLocaleDateString("en-IN")}
       </p>
       {post.cover && (
         <div className="rounded-xl overflow-hidden border border-black/10 mb-6 relative h-64">

@@ -57,14 +57,24 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-xl">
-          <Image
-            src="/images/hero-consultation.svg"
-            alt="Confidential consultation with an HIV and sexual health specialist at Dr. Vinod Raina Clinic, Saket, New Delhi"
-            width={800}
-            height={640}
-            priority
-            className="h-auto w-full"
-          />
+          <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-2xl shadow-teal-900/15">
+            <Image
+              src="/images/dr-vinod-raina.webp"
+              alt="Dr. Vinod Raina, HIV specialist and sexologist at his clinic in Saket, New Delhi"
+              width={900}
+              height={825}
+              sizes="(max-width: 1024px) 90vw, 36rem"
+              priority
+              className="h-auto w-full"
+            />
+          </div>
+          <div className="absolute -bottom-4 left-3 sm:-left-5 rounded-2xl border border-black/5 bg-white px-4 py-3 shadow-lg">
+            <p className="text-sm font-extrabold text-[var(--ink)]">Dr. Vinod Raina</p>
+            <p className="text-xs text-foreground/70">HIV Specialist &amp; Sexologist · 25+ years</p>
+          </div>
+          <div className="absolute -top-3 right-3 sm:-right-4 flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
+            <Award className="h-4 w-4" aria-hidden /> Seva Ratna Award 2012
+          </div>
         </div>
       </div>
     </section>
