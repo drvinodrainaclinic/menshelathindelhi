@@ -12,6 +12,16 @@ export default function ResourcesMegaMenu() {
             </Link>
           </li>
           <li>
+            <Link href="/sawal-jawab" className="block rounded-md px-3 py-2 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
+              Sawal-Jawab (Q&amp;A in Hindi)
+            </Link>
+          </li>
+          <li>
+            <Link href="/sexologist-near-me" className="block rounded-md px-3 py-2 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
+              Clinic location &amp; routes
+            </Link>
+          </li>
+          <li>
             <Link href="/vlog" className="block rounded-md px-3 py-2 font-medium hover:bg-[var(--brand-contrast)] hover:text-[var(--brand)]">
               Doctor Videos (90+)
             </Link>

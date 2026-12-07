@@ -44,6 +44,8 @@ const MOBILE_GROUPS: { id: string; label: string; links: MobileLink[] }[] = [
     label: "Resources",
     links: [
       { href: "/resources", label: "Health Blog", strong: true },
+      { href: "/sawal-jawab", label: "Sawal-Jawab (Q&A in Hindi)" },
+      { href: "/sexologist-near-me", label: "Clinic location & routes" },
       { href: "/vlog", label: "Doctor Videos (90+)" },
       { href: "/testimonials", label: "Patient Stories" },
       { href: "/faqs", label: "FAQs" },

@@ -127,6 +127,15 @@ body {
 .prose li::marker { color: var(--brand); }
 .prose a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--ink); }
+.prose h2:first-of-type { margin-top: 1.5rem; }
+.prose .answer-box { margin: 0 0 1.75rem; border-left: 4px solid var(--brand); border-radius: 0 1rem 1rem 0; background: var(--brand-contrast); padding: 1rem 1.25rem; }
+.prose .answer-box p { margin: 0; color: var(--ink); }
+.prose .answer-urgent { border-left-color: var(--urgent); background: #fff1f2; }
+.prose table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: .95rem; }
+.prose th, .prose td { border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); padding: .6rem .75rem; text-align: left; vertical-align: top; }
+.prose th { background: var(--muted); color: var(--ink); font-weight: 700; }
+.prose ol { list-style: decimal; }
+.prose h2[id="hindi"] + p { font-size: 1.05rem; line-height: 1.9; }
 
 /* Section treatments */
 .section-tinted { background: color-mix(in oklab, var(--muted) 80%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent); border-radius: 1rem; padding: 2rem; }

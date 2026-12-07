@@ -5,6 +5,8 @@ import { getProgrammaticPages } from "@/lib/growth-actions";
 import { getAllTreatments } from "@/lib/treatment-actions";
 import { SITE_URL } from "@/lib/seo";
 import { VIDEOS, ytThumb } from "@/data/youtube";
+import { QUESTIONS } from "@/data/questions";
+import { CITY_PAGES } from "@/data/areas";
 
 export const revalidate = 3600;
 
@@ -25,6 +27,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/vlog", priority: 0.85, changeFrequency: "weekly" },
     { path: "/testimonials", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.75, changeFrequency: "monthly" },
+    { path: "/sexologist-near-me", priority: 0.95, changeFrequency: "weekly" },
+    { path: "/sawal-jawab", priority: 0.85, changeFrequency: "weekly" },
+    ...QUESTIONS.map((q) => ({ path: `/sawal-jawab/${q.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+    ...CITY_PAGES.map((c) => ({ path: `/sexologist-in-${c.slug}`, priority: 0.85, changeFrequency: "monthly" as const })),
     { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
     { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
   ];

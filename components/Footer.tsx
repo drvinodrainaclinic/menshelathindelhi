@@ -15,6 +15,13 @@ const TREATMENT_LINKS = [
   ["/treatments/performance-anxiety", "Performance Anxiety"],
 ];
 
+const AREA_LINKS = [
+  ["/sexologist-in-gurgaon", "Gurgaon"],
+  ["/sexologist-in-noida", "Noida"],
+  ["/sexologist-in-faridabad", "Faridabad"],
+  ["/sexologist-in-ghaziabad", "Ghaziabad"],
+];
+
 const CLINIC_LINKS = [
   ["/about", "About Dr. Vinod Raina"],
   ["/sexual-treatment-in-delhi", "Sexual Treatment in Delhi"],
@@ -22,6 +29,8 @@ const CLINIC_LINKS = [
   ["/treatments", "All Treatments"],
   ["/resources", "Health Blog"],
   ["/vlog", "Doctor Videos"],
+  ["/sawal-jawab", "Sawal-Jawab (Q&A)"],
+  ["/sexologist-near-me", "Sexologist Near Me"],
   ["/testimonials", "Patient Stories"],
   ["/faqs", "FAQs"],
   ["/contact", "Contact & Directions"],
@@ -98,6 +107,17 @@ export default async function Footer() {
             <Link href="/terms" className="hover:text-white">Terms</Link>
           </p>
         </div>
+        <nav aria-label="Patients from" className="container-page pb-3 text-xs text-white/60">
+          Patients from:{" "}
+          {AREA_LINKS.map(([href, label], i) => (
+            <span key={href}>
+              <Link href={href} className="hover:text-white">Sexologist for {label}</Link>
+              {i < AREA_LINKS.length - 1 ? " · " : ""}
+            </span>
+          ))}
+          {" · "}
+          <Link href="/sexologist-near-me" className="hover:text-white">All Delhi areas</Link>
+        </nav>
         <p className="container-page pb-6 text-[11px] leading-relaxed text-white/45">
           Medical disclaimer: Information on this website is for general education and does not replace a personal consultation with a qualified doctor.
         </p>

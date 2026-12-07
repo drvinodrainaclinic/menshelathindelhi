@@ -21,6 +21,18 @@ export type MergedTreatment = TreatmentSeed & {
   updated_at?: string;
 };
 
+/**
+ * A DB row (admin edit) normally wins over the code catalog. But when the code has
+ * newer in-depth content (seed.updated) than the DB row was last saved, the newer
+ * content is used — so old template copies in the DB don't hide the rewritten pages.
+ * Editing the page again in the admin makes the DB version win again.
+ */
+function seedIsNewer(slug: string, dbUpdatedAt?: string | Date | null): boolean {
+  const seed = getSeedTreatmentBySlug(slug);
+  if (!seed?.updated || !dbUpdatedAt) return false;
+  return new Date(seed.updated + "T23:59:59+05:30").getTime() > new Date(dbUpdatedAt).getTime();
+}
+
 export async function getAllTreatments(): Promise<MergedTreatment[]> {
   const map = new Map<string, MergedTreatment>();
   for (const seed of TREATMENTS_CATALOG) {
@@ -34,6 +46,7 @@ export async function getAllTreatments(): Promise<MergedTreatment[]> {
         SELECT * FROM treatments WHERE published = TRUE ORDER BY title ASC
       `) as unknown as TreatmentRow[];
       for (const r of rows) {
+        if (seedIsNewer(r.slug, r.updated_at)) continue;
         map.set(r.slug, {
           slug: r.slug,
           title: r.title,
@@ -62,7 +75,7 @@ export async function getTreatmentBySlug(slug: string): Promise<MergedTreatment 
       const rows = (await sql`
         SELECT * FROM treatments WHERE slug = ${slug} LIMIT 1
       `) as unknown as TreatmentRow[];
-      if (rows.length > 0) {
+      if (rows.length > 0 && !seedIsNewer(rows[0].slug, rows[0].updated_at)) {
         const r = rows[0];
         return {
           slug: r.slug,

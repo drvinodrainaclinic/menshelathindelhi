@@ -1,3 +1,5 @@
+import { DEEP_CONTENT } from "@/data/treatment-content";
+
 export type TreatmentCategory = "Sexual Wellness" | "Mental Health" | "STI & STD";
 
 export type TreatmentSeed = {
@@ -9,6 +11,10 @@ export type TreatmentSeed = {
   highlights: string[];
   html: string;
   faqs: { q: string; a: string }[];
+  /** Absolute <title> for in-depth pages. */
+  seoTitle?: string;
+  /** Last medical review date (YYYY-MM-DD) for in-depth pages. */
+  updated?: string;
 };
 
 type SeedSpec = {
@@ -22,6 +28,8 @@ type SeedSpec = {
 
 function buildTreatment(spec: SeedSpec): TreatmentSeed {
   const { slug, title, category, focus, approach } = spec;
+  // "Low Libido Treatment" -> "Low Libido" so headings don't read "Treat Low Libido Treatment"
+  const condition = title.replace(/\s+(Treatment|Support|Care|Testing)$/i, "");
   const highlights = spec.highlights ?? [
     "100% confidential, stigma-free consultation",
     "Evidence-based evaluation & targeted testing",
@@ -34,7 +42,7 @@ function buildTreatment(spec: SeedSpec): TreatmentSeed {
   const html = `<h2>${title} in Delhi: Private, Evidence-Based Care</h2>
 <p><strong>Direct Answer:</strong> ${focus} At Dr. Vinod Raina Clinic in Saket, New Delhi, ${title.toLowerCase()} is approached with strict confidentiality, accurate clinical assessment, and practical, guideline-aligned options tailored to your routine.</p>
 
-<h3>How We Evaluate &amp; Treat ${title}</h3>
+<h3>How We Evaluate &amp; Treat ${condition}</h3>
 <p>${approach}</p>
 <ul>
   <li><strong>Private Intake:</strong> Stigma-free review of symptoms, medical history, medications, and personal goals.</li>
@@ -346,7 +354,12 @@ const SPECS: SeedSpec[] = [
   },
 ];
 
-export const TREATMENTS_CATALOG: TreatmentSeed[] = SPECS.map(buildTreatment);
+// In-depth, doctor-reviewed content overrides the short template where available.
+export const TREATMENTS_CATALOG: TreatmentSeed[] = SPECS.map((spec) => {
+  const base = buildTreatment(spec);
+  const deep = DEEP_CONTENT[spec.slug];
+  return deep ? { ...base, ...deep } : base;
+});
 
 export function getSeedTreatmentBySlug(slug: string): TreatmentSeed | undefined {
   return TREATMENTS_CATALOG.find((t) => t.slug === slug);
