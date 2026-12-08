@@ -448,6 +448,11 @@ export default function SeoAutomationClient({
               <p className="text-sm text-foreground/70">
                 Generate scalable Service × Delhi NCR Location pages with FAQPage + MedicalWebPage schemas, auto-added to sitemap.xml &amp; pinged to IndexNow.
               </p>
+              <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                Retired: /care/* pages were thin near-duplicates, so every /care/ URL now 301-redirects to its in-depth
+                treatment page. Generating more here will not create visible pages. For local SEO use the
+                /sexologist-in-* area pages instead.
+              </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">

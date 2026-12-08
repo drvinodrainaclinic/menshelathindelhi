@@ -79,12 +79,8 @@ export async function runCrawlAudit(): Promise<CrawlAuditReport> {
       meta: t.meta_description || "",
       html: t.html || "",
     })),
-    ...progPages.map((c) => ({
-      url: `/care/${c.slug}`,
-      title: c.title,
-      meta: c.meta_description || "",
-      html: c.html || "",
-    })),
+    // /care/* pages are not audited: every one 301-redirects to its in-depth /treatments/* page
+    // (see next.config.ts), so their stored title/HTML is never shown to visitors or Google.
   ];
 
   const issues: AuditIssue[] = [];
