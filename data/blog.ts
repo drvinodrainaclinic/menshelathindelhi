@@ -6,9 +6,14 @@ export type BlogPost = {
   cover: string;
   tags: string[];
   html: string; // simple HTML content rendered in .prose
+  faqs?: { q: string; a: string }[]; // rendered as FAQ + FAQPage schema under the article
+  videoTreatment?: string; // treatment slug → related doctor videos under the article
 };
 
+import { PEP_GUIDE } from "@/data/blog-posts/pep-guide";
+
 export const blogPosts: BlogPost[] = [
+  PEP_GUIDE,
   {
     slug: "best-hiv-treatment-in-delhi",
     title: "Best HIV Treatment in Delhi: What Comprehensive Care Looks Like",
@@ -24,21 +29,6 @@ export const blogPosts: BlogPost[] = [
       <p>We review viral load and CD4 trends together and make adjustments only when helpful.</p>
       <h2>Choosing a Clinic in Delhi</h2>
       <p>Look for privacy, clear communication, and practical follow-up plans that fit your life.</p>
-    `,
-  },
-  {
-    slug: "pep-within-72-hours-delhi",
-    title: "PEP within 72 Hours in Delhi: Steps to Take Now",
-    date: "2025-09-05",
-    excerpt:
-      "If you think you were exposed to HIV, timing matters. Learn how PEP works and what to do in the first 72 hours.",
-    cover: "/images/blog-pep-72-hours.webp",
-    tags: ["PEP", "Urgent", "Delhi"],
-    html: `
-      <h2>Why Timing Matters</h2>
-      <p>PEP is most effective when started as soon as possible, ideally within 72 hours of a potential exposure.</p>
-      <h2>What to Expect</h2>
-      <p>Evaluation, a full course of medication, and follow-up testing with clear instructions.</p>
     `,
   },
   {

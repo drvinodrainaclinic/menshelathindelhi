@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       // Auto-generated /care/<service>-in-<area> pages were thin near-duplicates (~100 words each).
       // Each one now 301s to the in-depth treatment page, which carries the full content and ranks.
       ...CARE_REDIRECTS,
+      // Old 2-paragraph PEP post → full PEP guide
+      { source: "/resources/pep-within-72-hours-delhi", destination: "/resources/hiv-pep-post-exposure-prophylaxis-guide", permanent: true },
       { source: "/care/:slug", destination: "/treatments", permanent: true },
     ];
   },

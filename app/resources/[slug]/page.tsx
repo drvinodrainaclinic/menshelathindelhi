@@ -3,6 +3,12 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import DoctorAvatar from "@/components/DoctorAvatar";
+import FAQ from "@/components/FAQ";
+import VideoSection from "@/components/video/VideoSection";
+import TrackedLink from "@/components/TrackedLink";
+import Link from "next/link";
+import { videosForTreatment } from "@/data/youtube";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 import { getPostBySlug } from "@/lib/actions";
 import { absoluteUrl, buildArticleJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -53,6 +59,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = dbPost ?? blogPosts.find((p) => p.slug === slug);
 
   if (!post) return <div className="container-page section">Post not found.</div>;
+  // FAQs / related videos live on the built-in post definitions (data/blog-posts/*)
+  const extras = blogPosts.find((p) => p.slug === slug);
 
   const pageUrl = absoluteUrl(`/resources/${slug}`);
   const articleSchema = buildArticleJsonLd({
@@ -79,6 +87,32 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
       )}
       <article className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+      {extras?.videoTreatment && (
+        <div className="mt-12">
+          <VideoSection
+            videos={videosForTreatment(extras.videoTreatment, 3)}
+            title="Watch Dr. Raina explain"
+            intro="Short videos from Dr. Vinod Raina's YouTube channel on this topic."
+          />
+        </div>
+      )}
+
+      {extras?.faqs && extras.faqs.length > 0 && (
+        <div className="mt-12">
+          <FAQ items={extras.faqs} />
+        </div>
+      )}
+
+      <section className="surface-dark mt-12 rounded-2xl p-6 sm:p-8">
+        <h2 className="text-2xl font-bold">Talk to Dr. Vinod Raina — confidentially</h2>
+        <p className="mt-2 max-w-prose opacity-90">Same-day appointments in Saket (near Malviya Nagar Metro) or online from anywhere in India.</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <TrackedLink track="call_blog" href={PHONE_TEL} className="btn btn-urgent">Call {PHONE_DISPLAY}</TrackedLink>
+          <TrackedLink track="whatsapp_blog" href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">WhatsApp</TrackedLink>
+          <Link href="/appointments" className="btn btn-ghost bg-white text-[var(--ink)]">Book appointment</Link>
+        </div>
+      </section>
     </div>
   );
 }

@@ -23,7 +23,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default async function BlogIndexPage() {
   const dbPosts = await getAllPosts().catch(() => []);
-  const posts = dbPosts.length > 0 ? dbPosts : blogPosts;
+  // DB posts first, then built-in posts (e.g. the PEP guide) that aren't in the DB yet; newest first
+  const dbSlugs = new Set(dbPosts.map((p) => p.slug));
+  const posts = [...dbPosts, ...blogPosts.filter((p) => !dbSlugs.has(p.slug))].sort((a, b) =>
+    String(b.date).localeCompare(String(a.date))
+  );
 
   return (
     <div className="container-page section">
